@@ -1,0 +1,4405 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="catppuccin">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>C Practice — тесты по теории</title>
+
+    <!-- Inter + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           TOKENS
+           ============================================================ */
+        :root {
+            --radius-lg: 18px;
+            --radius-md: 14px;
+            --radius-sm: 9px;
+
+            --fs-ui: 14px;
+            --fs-base: 15px;
+
+            --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+            --font-code: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+        }
+
+        /* ============================================================
+           THEMES
+           ============================================================ */
+
+        :root[data-theme="gruvbox"] {
+            --bg:#282828; --bg2:#1D2021;
+            --panel:#32302F; --panel2:#3C3836;
+            --border:#504945;
+            --text:#EBDBB2; --text-strong:#FBF1C7; --muted:#A89984;
+            --accent:#83A598; --accent-soft:rgba(131,165,152,.16);
+            --green:#B8BB26; --yellow:#FABD2F; --red:#FB4934;
+            --glow1:rgba(131,165,152,.10); --glow2:rgba(250,189,47,.05);
+            --opt-bg:rgba(29,32,33,.72);
+            --code-bg:#1D2021;
+            --shadow:0 8px 30px -10px rgba(0,0,0,.8);
+        }
+
+        /* ---- Everforest Dark Medium ---- */
+        :root[data-theme="everforest"] {
+            --bg: #2D353B;
+            --panel: #343F44;
+            --panel-alt: #3D484D;
+            --panel-hover: #475258;
+
+            --border: #475258;
+            --border-hover: #A7C080;
+
+            --text: #D3C6AA;
+            --text-strong: #E4DCC2;
+            --muted: #859289;
+
+            --accent: #A7C080;
+            --accent-soft: rgba(167, 192, 128, .16);
+
+            --green: #A7C080;
+            --yellow: #DBBC7F;
+            --red: #E67E80;
+
+            --glow1: rgba(167, 192, 128, .10);
+            --glow2: rgba(219, 188, 127, .05);
+
+            --hl-comment: #859289;
+            --hl-string: #A7C080;
+            --hl-char: #E69875;
+            --hl-preproc: #83C092;
+
+            --hl-keyword: #E67E80;
+            --hl-type: #D3C6AA;
+            --hl-number: #D699B6;
+            --hl-func: #A7C080;
+
+            --code-block-bg: #272E33;
+            --table-header: #3D484D;
+
+            --shadow: 0 4px 20px -8px rgba(0, 0, 0, .8);
+            --shadow-hover: 0 8px 30px -8px rgba(0, 0, 0, .95);
+
+            --yellow-dim: #8C7851;
+            --reveal-hover: rgba(219, 188, 127, .08);
+
+            --green-dim: #52684A;
+            --done-hover: rgba(167, 192, 128, .08);
+        }
+
+        :root[data-theme="catppuccin"] {
+            --bg:#1e1e2e; --bg2:#11111b;
+            --panel:#181825; --panel2:#313244;
+            --border:#45475a;
+            --text:#bac2de; --text-strong:#cdd6f4; --muted:#a6adc8;
+            --accent:#89b4fa; --accent-soft:rgba(137,180,250,.15);
+            --green:#a6e3a1; --yellow:#f9e2af; --red:#f38ba8;
+            --glow1:rgba(137,180,250,.08); --glow2:rgba(166,227,161,.05);
+            --opt-bg:rgba(17,17,27,.72);
+            --code-bg:#11111b;
+            --shadow:0 8px 28px -10px rgba(0,0,0,.75);
+        }
+
+        :root[data-theme="kanagawa"] {
+            --bg:#1F1F28; --bg2:#16161D;
+            --panel:#2A2A37; --panel2:#363646;
+            --border:#54546D;
+            --text:#DCD7BA; --text-strong:#F2E9DE; --muted:#957FB8;
+            --accent:#7FB4CA; --accent-soft:rgba(127,180,202,.15);
+            --green:#98BB6C; --yellow:#E6C384; --red:#E82424;
+            --glow1:rgba(126,156,216,.07); --glow2:rgba(152,187,108,.05);
+            --opt-bg:rgba(22,22,29,.72);
+            --code-bg:#16161D;
+            --shadow:0 8px 28px -10px rgba(0,0,0,.68);
+        }
+
+        :root[data-theme="nord"] {
+            --bg:#2E3440; --bg2:#292E39;
+            --panel:#3B4252; --panel2:#434C5E;
+            --border:#4C566A;
+            --text:#E5E9F0; --text-strong:#ECEFF4; --muted:#8FA1B3;
+            --accent:#88C0D0; --accent-soft:rgba(136,192,208,.15);
+            --green:#A3BE8C; --yellow:#EBCB8B; --red:#BF616A;
+            --glow1:rgba(94,129,172,.15); --glow2:rgba(163,190,140,.08);
+            --opt-bg:rgba(41,46,57,.72);
+            --code-bg:#292E39;
+            --shadow:0 8px 28px -10px rgba(0,0,0,.6);
+        }
+
+        :root[data-theme="dracula"] {
+            --bg:#282A36; --bg2:#21222C;
+            --panel:#343746; --panel2:#44475A;
+            --border:#50536B;
+            --text:#F8F8F2; --text-strong:#FFFFFF; --muted:#A9B1C6;
+            --accent:#BD93F9; --accent-soft:rgba(189,147,249,.15);
+            --green:#50FA7B; --yellow:#F1FA8C; --red:#FF5555;
+            --glow1:rgba(189,147,249,.10); --glow2:rgba(80,250,123,.06);
+            --opt-bg:rgba(33,34,44,.72);
+            --code-bg:#21222C;
+            --shadow:0 8px 28px -10px rgba(0,0,0,.72);
+        }
+
+        :root[data-theme="nightfox"] {
+            --bg:#192330; --bg2:#131A24;
+            --panel:#131A24; --panel2:#212E3F;
+            --border:#29394F;
+            --text:#CDCeCF; --text-strong:#D6D6D7; --muted:#738091;
+            --accent:#719CD6; --accent-soft:rgba(113,156,214,.16);
+            --green:#81B29A; --yellow:#DBC074; --red:#C94F6D;
+            --glow1:rgba(113,156,214,.10); --glow2:rgba(99,205,207,.06);
+            --opt-bg:rgba(19,26,36,.72);
+            --code-bg:#131A24;
+            --shadow:0 8px 30px -10px rgba(0,0,0,.8);
+        }
+
+        :root[data-theme="dark"] {
+            --bg:#0D1117; --bg2:#010409;
+            --panel:#161B22; --panel2:#1C222C;
+            --border:#30363D;
+            --text:#C9D1D9; --text-strong:#F0F6FC; --muted:#8B949E;
+            --accent:#58A6FF; --accent-soft:rgba(88,166,255,.15);
+            --green:#56D364; --yellow:#E3B341; --red:#F85149;
+            --glow1:rgba(88,166,255,.08); --glow2:rgba(86,211,100,.05);
+            --opt-bg:rgba(1,4,9,.72);
+            --code-bg:#010409;
+            --shadow:0 8px 30px -10px rgba(0,0,0,.85);
+        }
+
+        :root[data-theme="light"] {
+            --bg:#FFFFFF; --bg2:#F6F8FA;
+            --panel:#F6F8FA; --panel2:#EAEEF2;
+            --border:#D0D7DE;
+            --text:#1F2328; --text-strong:#0E1116; --muted:#59636E;
+            --accent:#0969DA; --accent-soft:rgba(9,105,218,.12);
+            --green:#1A7F37; --yellow:#9A6700; --red:#CF222E;
+            --glow1:rgba(9,105,218,.05); --glow2:rgba(26,127,55,.04);
+            --opt-bg:rgba(246,248,250,.9);
+            --code-bg:#F6F8FA;
+            --shadow:0 6px 24px -8px rgba(0,0,0,.13);
+        }
+
+
+        /* ============================================================
+           BASE
+           ============================================================ */
+
+        * {
+            box-sizing:border-box;
+            margin:0;
+            padding:0;
+        }
+
+        html {
+            scroll-behavior:smooth;
+        }
+
+        body {
+            min-height:100vh;
+            color:var(--text);
+
+            background:
+                    radial-gradient(
+                            ellipse at 10% 0%,
+                            var(--glow1),
+                            transparent 45%
+                    ),
+                    radial-gradient(
+                            ellipse at 100% 12%,
+                            var(--glow2),
+                            transparent 42%
+                    ),
+                    var(--bg);
+
+            font-family:var(--font-main);
+            font-size:var(--fs-ui);
+            line-height:1.55;
+
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+            text-rendering:optimizeLegibility;
+
+            transition:
+                    background .3s ease,
+                    color .3s ease;
+        }
+
+        button,
+        input,
+        select {
+            font:inherit;
+        }
+
+        button {
+            cursor:pointer;
+            border:1px solid var(--border);
+            border-radius:var(--radius-sm);
+            background:var(--panel);
+            color:var(--text);
+            transition:
+                    background .16s,
+                    border-color .16s,
+                    color .16s,
+                    transform .16s,
+                    filter .16s;
+        }
+
+        button:hover:not(:disabled) {
+            background:var(--panel2);
+            border-color:var(--accent);
+            transform:translateY(-1px);
+        }
+
+        button:active:not(:disabled) {
+            transform:scale(.98);
+        }
+
+        button:disabled {
+            cursor:default;
+            opacity:.55;
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline:2px solid var(--accent);
+            outline-offset:2px;
+        }
+
+        code {
+            font-family:var(--font-code);
+            background:var(--code-bg);
+            padding:2px 6px;
+            border-radius:5px;
+            font-size:.9em;
+            color:var(--accent);
+        }
+
+        ::-webkit-scrollbar {
+            width:8px;
+            height:8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background:transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background:var(--border);
+            border-radius:4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background:var(--muted);
+        }
+
+
+        /* ============================================================
+           WRAP
+           ============================================================ */
+
+        .wrap {
+            width:min(980px,100%);
+            margin:0 auto;
+            padding:36px 20px 80px;
+        }
+
+
+        /* ============================================================
+           SETTINGS
+           ============================================================ */
+
+        .settings {
+            position:fixed;
+            top:18px;
+            right:18px;
+            z-index:50;
+
+            display:flex;
+            align-items:center;
+            gap:9px;
+
+            padding:8px 10px;
+
+            border:1px solid var(--border);
+            border-radius:14px;
+
+            background:color-mix(
+                    in srgb,
+                    var(--panel) 92%,
+                    transparent
+            );
+
+            backdrop-filter:blur(14px);
+            box-shadow:var(--shadow);
+        }
+
+        .theme-select {
+            min-width:145px;
+            padding:7px 28px 7px 9px;
+
+            border:1px solid var(--border);
+            border-radius:8px;
+
+            background:var(--panel2);
+            color:var(--text);
+
+            font-size:12px;
+            cursor:pointer;
+            outline:none;
+        }
+
+        .theme-select:hover {
+            border-color:var(--accent);
+        }
+
+        .font-control {
+            display:flex;
+            align-items:center;
+            gap:8px;
+
+            color:var(--muted);
+            font-size:11px;
+            white-space:nowrap;
+        }
+
+        .font-slider {
+            width:85px;
+            height:4px;
+
+            -webkit-appearance:none;
+            appearance:none;
+
+            background:var(--border);
+            border-radius:2px;
+            outline:none;
+        }
+
+        .font-slider::-webkit-slider-thumb {
+            width:13px;
+            height:13px;
+
+            -webkit-appearance:none;
+            appearance:none;
+
+            border:none;
+            border-radius:50%;
+
+            background:var(--accent);
+            cursor:pointer;
+        }
+
+        .font-slider::-moz-range-thumb {
+            width:13px;
+            height:13px;
+
+            border:none;
+            border-radius:50%;
+
+            background:var(--accent);
+            cursor:pointer;
+        }
+
+
+        /* ============================================================
+           HERO
+           ============================================================ */
+
+        .hero {
+            text-align:center;
+            margin-bottom:38px;
+            padding-top:24px;
+        }
+
+        .eyebrow {
+            color:var(--accent);
+            text-transform:uppercase;
+            letter-spacing:.18em;
+            font-size:11px;
+            font-weight:800;
+            margin-bottom:10px;
+        }
+
+        .hero h1 {
+            color:var(--text-strong);
+            font-size:clamp(28px,5vw,44px);
+            letter-spacing:-.04em;
+            line-height:1.1;
+        }
+
+        .hero p {
+            color:var(--muted);
+            margin-top:13px;
+            max-width:600px;
+            margin-inline:auto;
+            font-size:var(--fs-base);
+        }
+
+
+        /* ============================================================
+           TOPIC GRID
+           ============================================================ */
+
+        .grid {
+            display:grid;
+            grid-template-columns:
+                repeat(auto-fill,minmax(210px,1fr));
+            gap:14px;
+        }
+
+        .exam-note {
+            margin-top:14px;
+            padding:9px 13px;
+
+            border-radius:11px;
+
+            background:
+                    color-mix(
+                            in srgb,
+                            var(--yellow) 12%,
+                            transparent
+                    );
+
+            border:1px solid
+                    color-mix(
+                            in srgb,
+                            var(--yellow) 30%,
+                            transparent
+                    );
+
+            color:var(--yellow);
+
+            font-size:13px;
+            line-height:1.45;
+
+            display:inline-block;
+        }
+
+        .tabs {
+            display:flex;
+            flex-wrap:wrap;
+            gap:8px;
+
+            margin-bottom:12px;
+        }
+
+        .tab {
+            padding:10px 16px;
+
+            border-radius:12px;
+            border:1px solid var(--border);
+            background:var(--panel);
+
+            color:var(--muted);
+
+            font-size:13.5px;
+            font-weight:600;
+
+            cursor:pointer;
+        }
+
+        .tab:hover {
+            border-color:var(--border-hover);
+            color:var(--text);
+        }
+
+        .tab.active {
+            background:var(--accent-soft);
+            border-color:var(--accent);
+            color:var(--accent);
+        }
+
+        .menu-hint {
+            margin:-4px 0 14px;
+
+            color:var(--muted);
+
+            font-size:13px;
+            line-height:1.45;
+        }
+
+        .menu-hint:empty {
+            display:none;
+        }
+
+        .topic {
+            width:100%;
+            padding:20px;
+
+            border-radius:18px;
+            background:var(--panel);
+
+            text-align:left;
+            box-shadow:var(--shadow);
+
+            position:relative;
+        }
+
+        .topic:hover {
+            border-color:var(--accent);
+            transform:translateY(-3px);
+        }
+
+        .t-icon {
+            font-size:26px;
+            display:block;
+            margin-bottom:10px;
+        }
+
+        .t-name {
+            color:var(--text-strong);
+            font-size:16px;
+            font-weight:700;
+            letter-spacing:-.02em;
+            margin-bottom:4px;
+        }
+
+        .t-count {
+            color:var(--muted);
+            font-size:12.5px;
+        }
+
+        .t-note {
+            margin-top:9px;
+            padding:4px 8px;
+
+            border-radius:7px;
+
+            font-size:10.5px;
+
+            background:
+                    color-mix(
+                            in srgb,
+                            var(--yellow) 14%,
+                            transparent
+                    );
+
+            color:var(--yellow);
+
+            display:inline-block;
+        }
+
+        .topic.special {
+            border-color:
+                    color-mix(
+                            in srgb,
+                            var(--yellow) 40%,
+                            var(--border)
+                    );
+        }
+
+
+        /* ============================================================
+           RANDOM PANEL
+           ============================================================ */
+
+        .rnd {
+            margin-top:26px;
+            padding:22px;
+
+            border:1px solid var(--border);
+            border-radius:18px;
+
+            background:var(--panel);
+            box-shadow:var(--shadow);
+        }
+
+        .rnd h2 {
+            color:var(--text-strong);
+            font-size:17px;
+            margin-bottom:5px;
+        }
+
+        .rnd .sub {
+            color:var(--muted);
+            font-size:13px;
+            margin-bottom:16px;
+        }
+
+        .rnd-row {
+            display:flex;
+            flex-wrap:wrap;
+            gap:13px;
+            align-items:center;
+        }
+
+        .cnt {
+            display:flex;
+            align-items:center;
+            gap:9px;
+        }
+
+        .cnt span {
+            color:var(--muted);
+            font-size:14px;
+        }
+
+        .cnt input {
+            width:76px;
+            padding:9px;
+
+            border:1px solid var(--border);
+            border-radius:10px;
+
+            background:var(--bg2);
+            color:var(--text);
+
+            text-align:center;
+            outline:none;
+        }
+
+        .chk {
+            display:flex;
+            align-items:center;
+            gap:8px;
+
+            color:var(--muted);
+            cursor:pointer;
+
+            font-size:13px;
+        }
+
+        .chk input {
+            width:17px;
+            height:17px;
+
+            accent-color:var(--accent);
+            cursor:pointer;
+        }
+
+        .primary {
+            background:var(--accent);
+            color:var(--bg);
+            border-color:var(--accent);
+
+            font-weight:700;
+            padding:11px 20px;
+        }
+
+        .primary:hover:not(:disabled) {
+            filter:brightness(1.1);
+        }
+
+
+        /* ============================================================
+           QUIZ HEADER
+           ============================================================ */
+
+        .qhead {
+            position:sticky;
+            top:0;
+            z-index:30;
+
+            padding:14px 0 12px;
+            margin-bottom:20px;
+
+            background:
+                    linear-gradient(
+                            to bottom,
+                            var(--bg) 70%,
+                            transparent
+                    );
+
+            backdrop-filter:blur(6px);
+        }
+
+        .qbar {
+            display:flex;
+            align-items:center;
+            gap:11px;
+            flex-wrap:wrap;
+            margin-bottom:11px;
+        }
+
+        .qbar .back {
+            padding:7px 13px;
+            font-size:13px;
+        }
+
+        .qbar .title {
+            color:var(--text-strong);
+            font-weight:700;
+            font-size:15.5px;
+            margin-right:auto;
+        }
+
+        .pill {
+            padding:5px 11px;
+            border-radius:20px;
+            font-size:12.5px;
+            font-weight:700;
+        }
+
+        .pill.ok {
+            background:
+                    color-mix(
+                            in srgb,
+                            var(--green) 15%,
+                            transparent
+                    );
+            color:var(--green);
+        }
+
+        .pill.bad {
+            background:
+                    color-mix(
+                            in srgb,
+                            var(--red) 15%,
+                            transparent
+                    );
+            color:var(--red);
+        }
+
+        .prog {
+            height:5px;
+            background:var(--panel2);
+            border-radius:4px;
+            overflow:hidden;
+        }
+
+        .prog-fill {
+            height:100%;
+
+            background:
+                    linear-gradient(
+                            90deg,
+                            var(--accent),
+                            var(--green)
+                    );
+
+            border-radius:4px;
+
+            transition:
+                    width .4s cubic-bezier(.4,0,.2,1);
+        }
+
+
+        /* ============================================================
+           QUESTION CARDS
+           ============================================================ */
+
+        .stack {
+            display:flex;
+            flex-direction:column;
+            gap:18px;
+        }
+
+        .card {
+            padding:24px;
+
+            border:1px solid var(--border);
+            border-radius:18px;
+
+            background:var(--panel);
+            box-shadow:var(--shadow);
+
+            animation:
+                    slideIn .45s cubic-bezier(.2,.8,.3,1);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity:0;
+                transform:translateY(22px);
+            }
+
+            to {
+                opacity:1;
+                transform:none;
+            }
+        }
+
+        .card.done {
+            opacity:.92;
+        }
+
+        .card.done:hover {
+            opacity:1;
+        }
+
+        .q-top {
+            display:flex;
+            align-items:center;
+            gap:8px;
+            flex-wrap:wrap;
+            margin-bottom:9px;
+        }
+
+        .q-num {
+            color:var(--accent);
+            font-size:11px;
+            font-weight:800;
+            letter-spacing:.1em;
+            text-transform:uppercase;
+        }
+
+        .tag {
+            padding:3px 9px;
+            border-radius:7px;
+            font-size:10.5px;
+            font-weight:600;
+        }
+
+        .tag.multi {
+            background:
+                    color-mix(
+                            in srgb,
+                            var(--accent) 14%,
+                            transparent
+                    );
+            color:var(--accent);
+        }
+
+        .tag.src {
+            background:
+                    color-mix(
+                            in srgb,
+                            var(--yellow) 14%,
+                            transparent
+                    );
+            color:var(--yellow);
+        }
+
+        .tag.topic {
+            background:var(--panel2);
+            color:var(--muted);
+        }
+
+        .q-text {
+            color:var(--text-strong);
+            font-size:calc(var(--fs-base) + 3px);
+            font-weight:650;
+            letter-spacing:-.02em;
+            line-height:1.38;
+            margin-bottom:16px;
+        }
+
+        .opts {
+            display:flex;
+            flex-direction:column;
+            gap:9px;
+        }
+
+        .opt {
+            display:flex;
+            align-items:flex-start;
+            gap:12px;
+
+            padding:14px 16px;
+            text-align:left;
+
+            border-radius:13px;
+
+            background:var(--opt-bg);
+            width:100%;
+        }
+
+        .opt:hover:not(:disabled) {
+            border-color:var(--accent);
+        }
+
+        .opt:disabled {
+            transform:none;
+        }
+
+        .okey {
+            flex-shrink:0;
+
+            width:25px;
+            height:25px;
+
+            border-radius:8px;
+
+            background:var(--panel2);
+
+            display:grid;
+            place-items:center;
+
+            font-family:var(--font-code);
+            font-size:11.5px;
+            font-weight:800;
+
+            color:var(--muted);
+        }
+
+        .otext {
+            flex:1;
+            font-size:var(--fs-base);
+        }
+
+        .omark {
+            flex-shrink:0;
+            font-size:17px;
+            font-weight:800;
+            opacity:0;
+            transition:.2s;
+        }
+
+        .opt.sel {
+            border-color:var(--accent);
+            background:
+                    color-mix(
+                            in srgb,
+                            var(--accent) 9%,
+                            transparent
+                    );
+        }
+
+        .opt.sel .okey {
+            background:var(--accent);
+            color:var(--bg);
+        }
+
+        .opt.right {
+            border-color:var(--green);
+            background:
+                    color-mix(
+                            in srgb,
+                            var(--green) 10%,
+                            transparent
+                    );
+        }
+
+        .opt.right .okey {
+            background:var(--green);
+            color:var(--bg);
+        }
+
+        .opt.right .omark {
+            opacity:1;
+            color:var(--green);
+        }
+
+        .opt.bad {
+            border-color:var(--red);
+            background:
+                    color-mix(
+                            in srgb,
+                            var(--red) 10%,
+                            transparent
+                    );
+        }
+
+        .opt.bad .okey {
+            background:var(--red);
+            color:var(--bg);
+        }
+
+        .opt.bad .omark {
+            opacity:1;
+            color:var(--red);
+        }
+
+        .opt.miss {
+            border-color:var(--yellow);
+            background:
+                    color-mix(
+                            in srgb,
+                            var(--yellow) 9%,
+                            transparent
+                    );
+        }
+
+        .opt.miss .omark {
+            opacity:1;
+            color:var(--yellow);
+        }
+
+
+        /* ============================================================
+           EXPLANATION
+           ============================================================ */
+
+        .exp {
+            margin-top:17px;
+            border-radius:14px;
+            overflow:hidden;
+
+            animation:
+                    expand .4s cubic-bezier(.2,.8,.3,1);
+        }
+
+        @keyframes expand {
+            from {
+                opacity:0;
+                max-height:0;
+            }
+
+            to {
+                opacity:1;
+                max-height:700px;
+            }
+        }
+
+        .exp-head {
+            padding:11px 16px;
+
+            font-weight:700;
+            font-size:14px;
+
+            display:flex;
+            align-items:center;
+            gap:8px;
+        }
+
+        .exp.ok .exp-head {
+            background:
+                    color-mix(
+                            in srgb,
+                            var(--green) 13%,
+                            transparent
+                    );
+            color:var(--green);
+        }
+
+        .exp.no .exp-head {
+            background:
+                    color-mix(
+                            in srgb,
+                            var(--red) 13%,
+                            transparent
+                    );
+            color:var(--red);
+        }
+
+        .exp-body {
+            padding:14px 16px;
+
+            background:var(--opt-bg);
+
+            font-size:var(--fs-base);
+            line-height:1.6;
+        }
+
+        .exp-right {
+            margin-bottom:9px;
+            padding-bottom:9px;
+            border-bottom:1px solid var(--border);
+        }
+
+        .exp-right b {
+            color:var(--green);
+        }
+
+        .exp-why {
+            color:var(--muted);
+        }
+
+        .exp-why b {
+            color:var(--text);
+            font-weight:650;
+        }
+
+        .next-wrap {
+            margin-top:16px;
+        }
+
+        .next-btn {
+            padding:11px 22px;
+        }
+
+
+        /* ============================================================
+           RESULTS
+           ============================================================ */
+
+        .res {
+            text-align:center;
+            padding:40px 26px;
+
+            border:1px solid var(--border);
+            border-radius:20px;
+
+            background:var(--panel);
+            box-shadow:var(--shadow);
+
+            animation:slideIn .5s;
+        }
+
+        .res-emo {
+            font-size:58px;
+            margin-bottom:12px;
+        }
+
+        .res h2 {
+            color:var(--text-strong);
+            font-size:26px;
+            letter-spacing:-.03em;
+            margin-bottom:7px;
+        }
+
+        .res .grade {
+            color:var(--muted);
+            margin-bottom:26px;
+            font-size:var(--fs-base);
+        }
+
+        .stats {
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:12px;
+            max-width:420px;
+            margin:0 auto 26px;
+        }
+
+        .stat {
+            padding:16px 10px;
+
+            border:1px solid var(--border);
+            border-radius:14px;
+
+            background:var(--opt-bg);
+        }
+
+        .sval {
+            font-size:26px;
+            font-weight:800;
+            letter-spacing:-.03em;
+        }
+
+        .slbl {
+            color:var(--muted);
+            font-size:10.5px;
+            text-transform:uppercase;
+            letter-spacing:.07em;
+            margin-top:2px;
+        }
+
+        .stat.g .sval {
+            color:var(--green);
+        }
+
+        .stat.r .sval {
+            color:var(--red);
+        }
+
+        .stat.a .sval {
+            color:var(--accent);
+        }
+
+        .res-act {
+            display:flex;
+            gap:11px;
+            justify-content:center;
+            flex-wrap:wrap;
+        }
+
+        .hidden {
+            display:none !important;
+        }
+
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+
+        @media(max-width:700px) {
+            .settings {
+                position:static;
+
+                width:100%;
+                margin-bottom:18px;
+
+                justify-content:center;
+                flex-wrap:wrap;
+            }
+
+            .hero {
+                padding-top:0;
+            }
+        }
+
+        @media(max-width:600px) {
+            .wrap {
+                padding:24px 14px 60px;
+            }
+
+            .card {
+                padding:18px;
+            }
+
+            .q-text {
+                font-size:calc(var(--fs-base) + 1px);
+            }
+
+            .stats {
+                grid-template-columns:1fr;
+                max-width:230px;
+            }
+
+            .theme-select {
+                min-width:135px;
+            }
+
+            .font-slider {
+                width:75px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+    <!-- ============================================================
+         SETTINGS
+         ============================================================ -->
+
+    <div class="settings">
+
+        <select
+                id="themeSelect"
+                class="theme-select"
+                title="Выбрать тему"
+        >
+            <option value="gruvbox">☕ Gruvbox</option>
+            <option value="everforest">🌿 Everforest</option>
+            <option value="catppuccin">🐈 Catppuccin</option>
+            <option value="kanagawa">🌊 Kanagawa</option>
+            <option value="nord">❄️ Nord</option>
+            <option value="nightfox">🦊 NightFox</option>
+            <option value="dracula">🧛 Dracula</option>
+            <option value="dark">🌙 GitHub Dark</option>
+            <option value="light">☀️ GitHub Light</option>
+        </select>
+
+        <div class="font-control">
+            <span>Текст:</span>
+            <span id="fontVal">15</span>px
+
+            <input
+                    type="range"
+                    id="fontSlider"
+                    class="font-slider"
+                    min="12"
+                    max="22"
+                    value="15"
+                    step="1"
+            >
+        </div>
+
+    </div>
+
+
+    <!-- ============================================================
+         MENU
+         ============================================================ -->
+
+    <section id="menu">
+
+        <div class="hero">
+
+            <div class="eyebrow">
+                C Practice / theory quiz
+            </div>
+
+            <h1>
+                Тесты по теории
+            </h1>
+
+            <p>
+                Выбери тему или собери случайный набор.
+                После каждого ответа — подробный разбор,
+                почему правильный вариант именно такой.
+            </p>
+
+            <div class="exam-note">
+                ⚠ На экзамене задания почти такие же,
+                но формулировки там куда запутаннее.
+            </div>
+
+        </div>
+
+
+        <div class="tabs">
+
+            <button class="tab active" id="tabActual">
+                🔥 Актуальные
+            </button>
+
+            <button class="tab" id="tabArchive">
+                📦 Неактуальные
+            </button>
+
+        </div>
+
+        <div class="menu-hint" id="menuHint"></div>
+
+
+        <div class="grid" id="topicGrid"></div>
+
+
+        <div class="rnd">
+
+            <h2>
+                🎲 Случайный набор
+            </h2>
+
+            <div class="sub">
+                Вопросы берутся понемногу из каждой выбранной темы.
+            </div>
+
+            <div class="rnd-row">
+
+                <div class="cnt">
+                    <span>Вопросов:</span>
+
+                    <input
+                            type="number"
+                            id="rndCount"
+                            value="20"
+                            min="5"
+                            max="150"
+                    >
+                </div>
+
+                <label class="chk">
+                    <input
+                            type="checkbox"
+                            id="rndArchive"
+                    >
+                    Включить вопросы из неактуальных разделов
+                </label>
+
+                <button
+                        class="primary"
+                        id="rndStart"
+                >
+                    Начать
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ============================================================
+         QUIZ
+         ============================================================ -->
+
+    <section id="quiz" class="hidden">
+
+        <div class="qhead">
+
+            <div class="qbar">
+
+                <button
+                        class="back"
+                        id="quitBtn"
+                >
+                    ← Выйти
+                </button>
+
+                <span
+                        class="title"
+                        id="quizTitle"
+                ></span>
+
+                <span
+                        class="pill ok"
+                        id="pillOk"
+                >
+                    ✓ 0
+                </span>
+
+                <span
+                        class="pill bad"
+                        id="pillBad"
+                >
+                    ✗ 0
+                </span>
+
+            </div>
+
+            <div class="prog">
+                <div
+                        class="prog-fill"
+                        id="progFill"
+                        style="width:0%"
+                ></div>
+            </div>
+
+        </div>
+
+        <div
+                class="stack"
+                id="stack"
+        ></div>
+
+    </section>
+
+
+    <!-- ============================================================
+         RESULTS
+         ============================================================ -->
+
+    <section id="results" class="hidden">
+
+        <div class="res">
+
+            <div
+                    class="res-emo"
+                    id="resEmo"
+            >
+                🎉
+            </div>
+
+            <h2 id="resTitle"></h2>
+
+            <div
+                    class="grade"
+                    id="resGrade"
+            ></div>
+
+            <div class="stats">
+
+                <div class="stat g">
+                    <div
+                            class="sval"
+                            id="sOk"
+                    >
+                        0
+                    </div>
+
+                    <div class="slbl">
+                        Верно
+                    </div>
+                </div>
+
+                <div class="stat r">
+                    <div
+                            class="sval"
+                            id="sBad"
+                    >
+                        0
+                    </div>
+
+                    <div class="slbl">
+                        Ошибок
+                    </div>
+                </div>
+
+                <div class="stat a">
+                    <div
+                            class="sval"
+                            id="sPct"
+                    >
+                        0%
+                    </div>
+
+                    <div class="slbl">
+                        Результат
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="res-act">
+
+                <button
+                        class="primary"
+                        id="retryBtn"
+                >
+                    Пройти заново
+                </button>
+
+                <button id="reviewBtn">
+                    Посмотреть разбор
+                </button>
+
+                <button id="menuBtn">
+                    К списку тем
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+    "use strict";
+
+
+    /* ============================================================
+       БАНК ВОПРОСОВ
+
+       q       — вопрос
+       a       — варианты
+       correct — индексы верных ответов
+       exp     — объяснение
+       ============================================================ */
+
+    const BANK = {
+
+
+        /* ============================================================
+           ОСНОВЫ C
+           ============================================================ */
+
+        basics: {
+            icon:"🔤",
+            name:"Основы C",
+            q:[
+
+                {
+                    q:"Какой тип обычно используется для хранения целых чисел?",
+                    a:[
+                        "float",
+                        "int",
+                        "char*",
+                        "double"
+                    ],
+                    correct:[1],
+                    exp:"<b>int</b> — базовый целочисленный тип в C. Его фактический размер зависит от платформы, но на большинстве современных систем это 4 байта. <code>float</code> и <code>double</code> используются для вещественных чисел."
+                },
+
+                {
+                    q:"Что произойдёт при вычислении 7 / 2, если оба операнда имеют тип int?",
+                    a:[
+                        "Получится 3.5",
+                        "Получится 3",
+                        "Ошибка компиляции",
+                        "Получится 4"
+                    ],
+                    correct:[1],
+                    exp:"Если оба операнда целые, выполняется <b>целочисленное деление</b>. Дробная часть не сохраняется. Чтобы получить 3.5, хотя бы один операнд должен быть вещественным: <code>7.0 / 2</code>."
+                },
+
+                {
+                    q:"Какие объявления переменных корректны?",
+                    a:[
+                        "int a = 5;",
+                        "int a, b = 10;",
+                        "int a = 5, int b = 10;",
+                        "int: a = 5;"
+                    ],
+                    correct:[0,1],
+                    exp:"Тип указывается один раз в начале объявления. Вариант B корректен: тип <code>int</code> относится и к <code>a</code>, и к <code>b</code>. Варианты C и D содержат синтаксические ошибки."
+                },
+
+                {
+                    q:"Что означает void в записи int main(void)?",
+                    a:[
+                        "Функция ничего не возвращает",
+                        "Функция не принимает аргументов",
+                        "Функция пустая",
+                        "Отключает проверку типов"
+                    ],
+                    correct:[1],
+                    exp:"<code>void</code> внутри скобок означает, что функция <b>не принимает аргументов</b>. Возвращаемый тип этой функции — <code>int</code>, потому что он указан перед <code>main</code>."
+                },
+
+                {
+                    q:"Какие утверждения о типе char верны?",
+                    a:[
+                        "Занимает 1 байт",
+                        "Может хранить только буквы",
+                        "Хранит код символа",
+                        "Может участвовать в арифметике"
+                    ],
+                    correct:[0,2,3],
+                    exp:"<code>char</code> — целочисленный тип размером ровно <b>1 байт</b>. Он может хранить числовое значение символа и поэтому участвовать в арифметике. Это не тип «только для букв»."
+                },
+
+                {
+                    q:"Что возвращает sizeof(int) на большинстве современных систем?",
+                    a:[
+                        "2",
+                        "4",
+                        "8",
+                        "Зависит от значения переменной"
+                    ],
+                    correct:[1],
+                    exp:"На большинстве современных 32- и 64-битных систем <code>int</code> занимает <b>4 байта</b>. Стандарт C не требует именно 4 байта, поэтому формулировка здесь специально относится к типичным современным платформам."
+                },
+
+                {
+                    q:"Чему равно выражение 5 % 3?",
+                    a:[
+                        "1",
+                        "2",
+                        "1.66",
+                        "0"
+                    ],
+                    correct:[1],
+                    exp:"Оператор <code>%</code> возвращает <b>остаток от целочисленного деления</b>. 5 = 3 × 1 + 2, поэтому результат равен 2."
+                },
+
+                {
+                    q:"Что может произойти при чтении неинициализированной локальной переменной?",
+                    a:[
+                        "Она гарантированно равна нулю",
+                        "Программа всегда не скомпилируется",
+                        "Использование её значения может привести к неопределённому поведению",
+                        "Компилятор автоматически присвоит ей случайное число"
+                    ],
+                    correct:[2],
+                    exp:"Локальная автоматическая переменная без инициализации не получает гарантированного значения. Попытка использовать её значение может привести к <b>неопределённому поведению</b>."
+                },
+
+                {
+                    q:"Что такое неявное приведение типов?",
+                    a:[
+                        "Компилятор автоматически преобразует тип при необходимости",
+                        "Программист обязательно пишет (int)x",
+                        "Это всегда ошибка компиляции",
+                        "Тип меняется во время выполнения"
+                    ],
+                    correct:[0],
+                    exp:"При необходимости C может <b>автоматически преобразовать</b> значение к другому типу. Например, при операции между <code>int</code> и <code>double</code> целое значение будет приведено к вещественному."
+                },
+
+                {
+                    q:"Какое значение получит y после int x = 5; double y = x / 2;?",
+                    a:[
+                        "2.5",
+                        "2.0",
+                        "2",
+                        "Ошибка"
+                    ],
+                    correct:[1],
+                    exp:"Сначала вычисляется <code>x / 2</code>. Оба операнда имеют тип <code>int</code>, поэтому результатом будет целое число 2. Затем это значение присваивается переменной <code>double</code>, и получается <code>2.0</code>."
+                },
+
+                {
+                    q:"Какие модификаторы применимы к int?",
+                    a:[
+                        "short",
+                        "long",
+                        "unsigned",
+                        "signed"
+                    ],
+                    correct:[0,1,2,3],
+                    exp:"Все перечисленные модификаторы допустимы для целочисленных типов. Например: <code>unsigned int</code>, <code>signed int</code>, <code>short int</code> и <code>long int</code>."
+                },
+
+                {
+                    q:"Что делает const в объявлении const int x = 10;?",
+                    a:[
+                        "Делает переменную глобальной",
+                        "Запрещает изменять значение через эту переменную",
+                        "Помещает значение обязательно в ROM",
+                        "Ускоряет программу"
+                    ],
+                    correct:[1],
+                    exp:"<code>const</code> делает объект доступным только для чтения через соответствующее выражение. Попытка изменить <code>x</code> после инициализации приводит к ошибке компиляции."
+                }
+            ]
+        },
+
+
+        /* ============================================================
+           ВВОД И ВЫВОД
+           ============================================================ */
+
+        io: {
+            icon:"⌨️",
+            name:"Ввод и вывод",
+            q:[
+
+                {
+                    q:"Что нужно передать в scanf для чтения значения в переменную int x?",
+                    a:[
+                        "x",
+                        "&x",
+                        "&&x",
+                        "\"x\""
+                    ],
+                    correct:[1],
+                    exp:"<code>scanf</code> должна записать новое значение в переменную, поэтому ей нужен <b>адрес</b> этой переменной: <code>scanf(\"%d\", &x)</code>."
+                },
+
+                {
+                    q:"Что возвращает scanf при успешном чтении нескольких значений?",
+                    a:[
+                        "Сумму прочитанных значений",
+                        "Количество успешно выполненных присваиваний",
+                        "Всегда 1",
+                        "Всегда 0"
+                    ],
+                    correct:[1],
+                    exp:"<code>scanf</code> возвращает <b>количество успешно выполненных преобразований</b>. Например, для <code>scanf(\"%d %d\", &a, &b)</code> при полном успехе возвращается 2. При достижении конца файла до первого преобразования может вернуться <code>EOF</code>."
+                },
+
+                {
+                    q:"Как вывести число 42 с ведущими нулями в поле шириной 5?",
+                    a:[
+                        "printf(\"%5d\", 42)",
+                        "printf(\"%05d\", 42)",
+                        "printf(\"%d05\", 42)",
+                        "printf(\"%.5d\", 42)"
+                    ],
+                    correct:[1],
+                    exp:"Флаг <code>0</code> заставляет дополнять поле нулями слева. <code>%05d</code> выведет <code>00042</code>."
+                },
+
+                {
+                    q:"Какой спецификатор используют для вывода double через printf?",
+                    a:[
+                        "%d",
+                        "%f",
+                        "%s",
+                        "%c"
+                    ],
+                    correct:[1],
+                    exp:"Для <code>printf</code> значение типа <code>double</code> выводится через <code>%f</code>. Значение <code>float</code> при передаче в variadic-функцию всё равно продвигается до <code>double</code>, поэтому для него в <code>printf</code> также используют <code>%f</code>."
+                },
+
+                {
+                    q:"Что делает printf(\"%.2f\", 3.14159)?",
+                    a:[
+                        "Выводит 3.14159",
+                        "Выводит 3.14",
+                        "Выводит 3",
+                        "Вызывает ошибку"
+                    ],
+                    correct:[1],
+                    exp:"Число после точки задаёт <b>точность</b> для <code>%f</code>. Значение выводится с двумя знаками после запятой: <code>3.14</code>."
+                },
+
+                {
+                    q:"Как вывести один символ обратного слеша?",
+                    a:[
+                        "putchar('\\\\');",
+                        "putchar('/');",
+                        "printf(\"/\");",
+                        "printf(\"\\\\\");"
+                    ],
+                    correct:[0],
+                    exp:"В символьном литерале обратный слеш нужно экранировать: <code>'\\\\'</code>. В строке аналогично используется <code>\"\\\\\"</code>."
+                },
+
+                {
+                    q:"Что делает getchar()?",
+                    a:[
+                        "Читает следующий символ из стандартного ввода",
+                        "Читает только целое число",
+                        "Читает всю строку сразу",
+                        "Всегда пропускает пробелы"
+                    ],
+                    correct:[0],
+                    exp:"<code>getchar()</code> читает <b>один следующий символ</b> из входного потока и возвращает его как <code>int</code>. Пробелы и переводы строк тоже являются символами и сами по себе не пропускаются."
+                },
+
+                {
+                    q:"Почему результат getchar() имеет тип int, а не char?",
+                    a:[
+                        "Так быстрее",
+                        "Чтобы можно было отдельно представить EOF",
+                        "char не может хранить буквы",
+                        "Это нужно только для UTF-8"
+                    ],
+                    correct:[1],
+                    exp:"Функция должна уметь вернуть либо значение прочитанного символа, либо специальное значение <code>EOF</code>. Поэтому возвращаемый тип — <b>int</b>."
+                },
+
+                {
+                    q:"Что может остаться во входном потоке после scanf(\"%d\", &x)?",
+                    a:[
+                        "Ничего",
+                        "Первый символ, на котором формат остановился, например '\\n'",
+                        "Только пробел",
+                        "Вся строка целиком"
+                    ],
+                    correct:[1],
+                    exp:"<code>%d</code> читает число и останавливается на первом символе, который уже не относится к числу. При обычном вводе после Enter этим символом часто оказывается <code>'\\n'</code>, который остаётся во входном потоке."
+                },
+
+                {
+                    q:"Как вывести строку, содержащую двойную кавычку?",
+                    a:[
+                        "printf(\"Он сказал: \\\"Привет\\\"\");",
+                        "printf(\"Он сказал: \"Привет\"\");",
+                        "printf(\"Он сказал: /\"Привет/\"\");",
+                        "printf(\"Он сказал: 'Привет'\");"
+                    ],
+                    correct:[0],
+                    exp:"Двойная кавычка внутри строкового литерала должна быть <b>экранирована</b> как <code>\\\"</code>."
+                },
+
+                {
+                    q:"Чем fgets обычно удобнее scanf(\"%s\", str) при чтении строки?",
+                    a:[
+                        "fgets сохраняет пробелы и принимает размер буфера",
+                        "fgets всегда читает только одно слово",
+                        "fgets никогда не читает '\\n'",
+                        "scanf(\"%s\") автоматически знает размер массива"
+                    ],
+                    correct:[0],
+                    exp:"<code>fgets</code> может читать строку с пробелами и получает размер буфера, поэтому проще ограничить объём чтения. <code>scanf(\"%s\")</code> останавливается на пробельном символе и сам размер массива не знает."
+                },
+
+                {
+                    q:"Какой спецификатор используют для вывода long long?",
+                    a:[
+                        "%d",
+                        "%ld",
+                        "%lld",
+                        "%llf"
+                    ],
+                    correct:[2],
+                    exp:"Для <code>long long</code> используется <code>%lld</code>. Количество модификаторов <code>l</code> здесь имеет значение."
+                }
+            ]
+        },
+
+
+        /* ============================================================
+           ВЫРАЖЕНИЯ
+           ============================================================ */
+
+        expr: {
+            icon:"🧮",
+            name:"Выражения",
+            q:[
+
+                {
+                    q:"Что означает оператор && в C?",
+                    a:[
+                        "Побитовое И",
+                        "Логическое И",
+                        "Получение адреса",
+                        "Конкатенация"
+                    ],
+                    correct:[1],
+                    exp:"<code>&&</code> — это <b>логическое И</b>. Результат истинен, только если оба операнда истинны. Побитовое И выполняется оператором <code>&</code>."
+                },
+
+                {
+                    q:"Что такое короткое замыкание при вычислении a && b?",
+                    a:[
+                        "Если a ложно, b не вычисляется",
+                        "Оба операнда всегда вычисляются",
+                        "Компилятор удаляет выражение",
+                        "Результат всегда равен 1"
+                    ],
+                    correct:[0],
+                    exp:"Если левая часть <code>&&</code> уже ложна, результат известен заранее, поэтому правая часть <b>не вычисляется</b>. Это позволяет безопасно писать проверки вида <code>p != NULL && p->x > 0</code>."
+                },
+
+                {
+                    q:"Чему равно выражение !0?",
+                    a:[
+                        "0",
+                        "1",
+                        "-1",
+                        "Ошибка"
+                    ],
+                    correct:[1],
+                    exp:"В C значение 0 считается ложным, а ненулевое значение — истинным. Логическое отрицание <code>!</code> меняет это на противоположное, поэтому <code>!0</code> даёт 1."
+                },
+
+                {
+                    q:"Как получить последнюю цифру положительного целого числа n?",
+                    a:[
+                        "n / 10",
+                        "n % 10",
+                        "n - 10",
+                        "n >> 1"
+                    ],
+                    correct:[1],
+                    exp:"Остаток от деления на 10 даёт последнюю цифру: например, <code>123 % 10 == 3</code>."
+                },
+
+                {
+                    q:"Как отбросить последнюю цифру положительного целого числа n?",
+                    a:[
+                        "n % 10",
+                        "n / 10",
+                        "n - 10",
+                        "n >> 10"
+                    ],
+                    correct:[1],
+                    exp:"Целочисленное деление на 10 отбрасывает последний разряд: <code>123 / 10 == 12</code>."
+                },
+
+                {
+                    q:"Какой тип результата имеет выражение (5 > 3) в обычном C?",
+                    a:[
+                        "double",
+                        "char",
+                        "int",
+                        "Указатель"
+                    ],
+                    correct:[2],
+                    exp:"Результат оператора сравнения в C имеет тип <b>int</b>: 1 при истине и 0 при лжи. Тип <code>bool</code> появляется отдельно через <code>_Bool</code> или <code>&lt;stdbool.h&gt;</code>."
+                },
+
+                {
+                    q:"Почему выражение 0 <= x <= 9 не проверяет диапазон от 0 до 9?",
+                    a:[
+                        "Это синтаксическая ошибка",
+                        "Сначала вычисляется 0 <= x, а затем его результат сравнивается с 9",
+                        "Так можно писать только с unsigned",
+                        "Так можно только в C++"
+                    ],
+                    correct:[1],
+                    exp:"C воспринимает это как два последовательных сравнения. Сначала вычисляется <code>0 <= x</code>, получаем 0 или 1, а затем это число сравнивается с 9. Правильно писать <code>x >= 0 && x <= 9</code>."
+                },
+
+                {
+                    q:"Что делает оператор ^ применительно к целым числам?",
+                    a:[
+                        "Возводит в степень",
+                        "Выполняет побитовое XOR",
+                        "Выполняет логическое ИЛИ",
+                        "Инвертирует все биты"
+                    ],
+                    correct:[1],
+                    exp:"<code>^</code> — это <b>побитовое исключающее ИЛИ (XOR)</b>. Для возведения в степень используется, например, <code>pow()</code>, а побитовая инверсия выполняется через <code>~</code>."
+                },
+
+                {
+                    q:"Чему равно x ^ x для любого целого x?",
+                    a:[
+                        "x",
+                        "0",
+                        "1",
+                        "-x"
+                    ],
+                    correct:[1],
+                    exp:"При XOR каждый бит числа XOR с самим собой даёт 0. Поэтому <code>x ^ x == 0</code> для любого целого <code>x</code>."
+                },
+
+                {
+                    q:"Какие записи корректно заставят целочисленное деление выполняться как вещественное?",
+                    a:[
+                        "(double)a / b",
+                        "a / (double)b",
+                        "(double)(a / b)",
+                        "double(a) / b"
+                    ],
+                    correct:[0,1],
+                    exp:"Достаточно привести к <code>double</code> хотя бы один операнд до выполнения деления. Вариант C слишком поздний: сначала уже выполнится целочисленное деление. Вариант D — не синтаксис языка C."
+                },
+
+                {
+                    q:"Какие функции объявлены в <math.h>?",
+                    a:[
+                        "round",
+                        "sqrt",
+                        "pow",
+                        "abs"
+                    ],
+                    correct:[0,1,2],
+                    exp:"<code>round</code>, <code>sqrt</code> и <code>pow</code> относятся к математическим функциям из <code>&lt;math.h&gt;</code>. Для целого <code>abs</code> используется объявление из <code>&lt;stdlib.h&gt;</code>."
+                },
+
+                {
+                    q:"Что означает тернарный оператор a ? b : c?",
+                    a:[
+                        "Если a истинно, результатом будет b, иначе c",
+                        "Всегда возвращает b",
+                        "Это разновидность цикла",
+                        "Сравнивает три значения"
+                    ],
+                    correct:[0],
+                    exp:"Тернарный оператор — это условное выражение. Например: <code>max = (a > b) ? a : b;</code>."
+                }
+            ]
+        },
+
+
+        /* ============================================================
+           ЦИКЛЫ
+           ============================================================ */
+
+        loops: {
+            icon:"🔁",
+            name:"Циклы",
+            q:[
+
+                {
+                    q:"Чем while отличается от do-while?",
+                    a:[
+                        "Ничем",
+                        "do-while выполняет тело минимум один раз",
+                        "while работает только с int",
+                        "do-while отсутствует в C"
+                    ],
+                    correct:[1],
+                    exp:"<code>while</code> сначала проверяет условие, поэтому тело может не выполниться ни разу. <code>do-while</code> проверяет условие после тела, поэтому тело выполняется хотя бы один раз."
+                },
+
+                {
+                    q:"Что делает break внутри цикла?",
+                    a:[
+                        "Завершает всю программу",
+                        "Выходит из ближайшего цикла",
+                        "Пропускает одну итерацию",
+                        "Перезапускает цикл"
+                    ],
+                    correct:[1],
+                    exp:"<code>break</code> завершает ближайший охватывающий цикл или конструкцию <code>switch</code>. Для выхода из функции используется <code>return</code>."
+                },
+
+                {
+                    q:"Что делает continue?",
+                    a:[
+                        "Выходит из цикла",
+                        "Пропускает остаток текущей итерации",
+                        "Останавливает программу",
+                        "Удаляет цикл"
+                    ],
+                    correct:[1],
+                    exp:"<code>continue</code> пропускает оставшуюся часть текущей итерации и переходит к следующей. В <code>for</code> перед этим выполняется выражение итерации, например <code>i++</code>."
+                },
+
+                {
+                    q:"Сколько раз выполнится for(int i = 0; i < 5; i++)?",
+                    a:[
+                        "4",
+                        "5",
+                        "6",
+                        "Бесконечно"
+                    ],
+                    correct:[1],
+                    exp:"Значения <code>i</code> будут 0, 1, 2, 3 и 4 — всего <b>5 итераций</b>. При <code>i == 5</code> условие становится ложным."
+                },
+
+                {
+                    q:"Как правильно читать числа до маркера -1, одновременно проверяя успешность ввода?",
+                    a:[
+                        "while (scanf(\"%d\", &x) == 1 && x != -1)",
+                        "for (int i = 0; i < -1; i++)",
+                        "while (x != -1) без чтения",
+                        "do { } while (x)"
+                    ],
+                    correct:[0],
+                    exp:"Сначала проверяется успешность чтения, затем маркер. Благодаря короткому замыканию выражение справа от <code>&&</code> не понадобится, если чтение уже не удалось."
+                },
+
+                {
+                    q:"Почему в условии scanf(\"%d\", &x) == 1 && x != -1 сначала проверяют scanf?",
+                    a:[
+                        "Так требует синтаксис C",
+                        "Чтобы не использовать x после неудачного чтения",
+                        "Так цикл работает быстрее",
+                        "Иначе scanf не вызовется"
+                    ],
+                    correct:[1],
+                    exp:"Если чтение не удалось, значение <code>x</code> может быть не обновлено. Благодаря короткому замыканию сначала проверяется результат <code>scanf</code>, и только при успехе выполняется сравнение <code>x != -1</code>."
+                },
+
+                {
+                    q:"Как найти максимум в последовательности без хранения всех элементов?",
+                    a:[
+                        "Хранить текущий максимум и обновлять его",
+                        "Обязательно создать массив",
+                        "Сначала отсортировать последовательность",
+                        "Использовать только рекурсию"
+                    ],
+                    correct:[0],
+                    exp:"Достаточно одной переменной с текущим максимумом. Каждый новый элемент сравнивается с ней, и при необходимости максимум обновляется. Это требует <b>O(1)</b> дополнительной памяти."
+                },
+
+                {
+                    q:"Что произойдёт с условием for(int i = 0; i < 5; i--)?",
+                    a:[
+                        "Цикл выполнится 5 раз",
+                        "Условие останется истинным, пока не произойдёт переполнение int",
+                        "Это синтаксическая ошибка",
+                        "Цикл вообще не выполнится"
+                    ],
+                    correct:[1],
+                    exp:"<code>i</code> стартует с 0 и уменьшается: -1, -2, -3... Условие <code>i &lt; 5</code> остаётся истинным. При последующем переполнении знакового <code>int</code> возникает неопределённое поведение."
+                },
+
+                {
+                    q:"Какие циклы есть в языке C?",
+                    a:[
+                        "for",
+                        "while",
+                        "do-while",
+                        "foreach"
+                    ],
+                    correct:[0,1,2],
+                    exp:"В языке C есть три встроенные конструкции циклов: <code>for</code>, <code>while</code> и <code>do-while</code>. Отдельной конструкции <code>foreach</code> в C нет."
+                },
+
+                {
+                    q:"Как обычно перебирают цифры положительного числа n?",
+                    a:[
+                        "while (n > 0) { d = n % 10; n /= 10; }",
+                        "for (int i = 0; i < n; i++)",
+                        "Только через массив",
+                        "Только рекурсией"
+                    ],
+                    correct:[0],
+                    exp:"<code>n % 10</code> извлекает последнюю цифру, а <code>n /= 10</code> отбрасывает её. Повторяя эти две операции, можно обработать все цифры."
+                },
+
+                {
+                    q:"Сколько раз выполнится while (n > 0), если n изначально равно 0?",
+                    a:[
+                        "0",
+                        "1",
+                        "Бесконечно",
+                        "Это ошибка компиляции"
+                    ],
+                    correct:[0],
+                    exp:"Условие проверяется до первой итерации. При <code>n == 0</code> условие уже ложно, поэтому тело не выполнится ни разу."
+                },
+
+                {
+                    q:"Что происходит при каждой итерации внешнего цикла вложенных циклов?",
+                    a:[
+                        "Внутренний цикл обычно проходит полностью",
+                        "Внутренний цикл выполняется только один раз",
+                        "Внешний цикл сразу завершается",
+                        "Вложенные циклы запрещены"
+                    ],
+                    correct:[0],
+                    exp:"Если внутренний цикл не прерывается досрочно, он выполняется <b>полностью на каждой итерации внешнего</b>. Поэтому два цикла по n элементам дают примерно n² итераций тела."
+                }
+            ]
+        },
+
+
+        /* ============================================================
+           ДИНАМИЧЕСКИЕ МАССИВЫ
+           ============================================================ */
+
+        arrays: {
+            icon:"📦",
+            name:"Динамические массивы",
+            q:[
+
+                {
+                    q:"Какая стандартная функция выделяет память динамически?",
+                    a:[
+                        "malloc",
+                        "alloc",
+                        "new",
+                        "create"
+                    ],
+                    correct:[0],
+                    exp:"<code>malloc</code> из <code>&lt;stdlib.h&gt;</code> выделяет блок памяти заданного размера и возвращает указатель на него. <code>new</code> относится к C++."
+                },
+
+                {
+                    q:"Что возвращает malloc при невозможности выделить память?",
+                    a:[
+                        "0",
+                        "NULL",
+                        "-1",
+                        "Исключение"
+                    ],
+                    correct:[1],
+                    exp:"При неудаче <code>malloc</code> возвращает <b>NULL</b>. Результат выделения памяти нужно проверять перед использованием."
+                },
+
+                {
+                    q:"Чем calloc отличается от malloc?",
+                    a:[
+                        "calloc всегда быстрее",
+                        "calloc обнуляет выделенный блок",
+                        "calloc не требует free",
+                        "calloc работает только для char"
+                    ],
+                    correct:[1],
+                    exp:"<code>calloc</code> выделяет память и устанавливает все её байты в ноль. <code>malloc</code> содержимое нового блока не инициализирует. Память, выделенную обеими функциями, нужно освобождать через <code>free</code>."
+                },
+
+                {
+                    q:"Что произойдёт, если забыть освободить динамически выделенную память?",
+                    a:[
+                        "Ничего",
+                        "Возникнет утечка памяти",
+                        "Компилятор обязательно остановит программу",
+                        "Память автоматически вернётся после следующей строки"
+                    ],
+                    correct:[1],
+                    exp:"Если программа теряет указатель на выделенный блок, этот блок больше нельзя освободить — возникает <b>утечка памяти</b>."
+                },
+
+                {
+                    q:"Как правильно выделить память под массив из n элементов int?",
+                    a:[
+                        "malloc(n)",
+                        "malloc(n * sizeof(int))",
+                        "malloc(sizeof(int))",
+                        "calloc(n, sizeof(int))"
+                    ],
+                    correct:[1,3],
+                    exp:"Нужно выделить память под <b>n элементов</b>. Поэтому подходят и <code>malloc(n * sizeof(int))</code>, и <code>calloc(n, sizeof(int))</code>. Вторая функция дополнительно обнулит память."
+                },
+
+                {
+                    q:"Что делает realloc?",
+                    a:[
+                        "Только освобождает память",
+                        "Изменяет размер ранее выделенного блока",
+                        "Только обнуляет память",
+                        "Копирует строку"
+                    ],
+                    correct:[1],
+                    exp:"<code>realloc</code> пытается изменить размер существующего блока, сохраняя уже записанные данные в пределах нового размера."
+                },
+
+                {
+                    q:"Почему опасно писать ptr = realloc(ptr, size) без отдельной проверки результата?",
+                    a:[
+                        "realloc запрещён для указателей",
+                        "При неудаче можно потерять исходный указатель",
+                        "Это всегда приводит к двойному free",
+                        "Так программа перестаёт компилироваться"
+                    ],
+                    correct:[1],
+                    exp:"Если <code>realloc</code> не сможет выделить нужный блок, он вернёт <code>NULL</code>, а исходный блок при этом останется действительным. При прямом присваивании старый адрес будет потерян."
+                },
+
+                {
+                    q:"Какие функции динамического управления памятью объявлены в stdlib.h?",
+                    a:[
+                        "malloc",
+                        "free",
+                        "calloc",
+                        "realloc"
+                    ],
+                    correct:[0,1,2,3],
+                    exp:"Все четыре функции находятся в <code>&lt;stdlib.h&gt;</code>: выделение, освобождение и изменение размера блоков."
+                },
+
+                {
+                    q:"Что означает использование указателя после free(ptr)?",
+                    a:[
+                        "Это безопасно, пока память не занята другой программой",
+                        "Это неопределённое поведение",
+                        "Указатель автоматически становится NULL",
+                        "Значение всегда останется прежним"
+                    ],
+                    correct:[1],
+                    exp:"После <code>free</code> объект больше не существует. Разыменование такого указателя или другое использование освобождённой памяти приводит к <b>неопределённому поведению</b>. Сам указатель автоматически в <code>NULL</code> не превращается."
+                },
+
+                {
+                    q:"Какие записи обращаются к i-му элементу массива через указатель p?",
+                    a:[
+                        "p[i]",
+                        "*(p + i)",
+                        "p + i",
+                        "&p[i]"
+                    ],
+                    correct:[0,1],
+                    exp:"<code>p[i]</code> эквивалентно <code>*(p + i)</code>. Вариант C — адрес элемента, а вариант D — тоже адрес."
+                },
+
+                {
+                    q:"Сколько байт займёт массив из 10 int, если sizeof(int) == 4?",
+                    a:[
+                        "10",
+                        "40",
+                        "4",
+                        "80"
+                    ],
+                    correct:[1],
+                    exp:"10 элементов × 4 байта = <b>40 байт</b>."
+                },
+
+                {
+                    q:"Зачем иногда присваивают NULL указателю после free(ptr)?",
+                    a:[
+                        "Чтобы free освободил больше памяти",
+                        "Чтобы не оставить в переменной старый недействительный адрес",
+                        "Чтобы ускорить программу",
+                        "Потому что этого требует malloc"
+                    ],
+                    correct:[1],
+                    exp:"Присваивание <code>ptr = NULL</code> помогает не хранить в переменной адрес уже освобождённого объекта и упрощает последующие проверки. Само по себе это не освобождает дополнительную память."
+                }
+            ]
+        },
+
+
+        /* ============================================================
+           СТРОКИ
+           ============================================================ */
+
+        strings: {
+            icon:"📝",
+            name:"Строки",
+            q:[
+
+                {
+                    q:"Чем заканчивается строка в C?",
+                    a:[
+                        "Символом '\\n'",
+                        "Нулевым символом '\\0'",
+                        "Пробелом",
+                        "Ничем"
+                    ],
+                    correct:[1],
+                    exp:"Строка в C заканчивается <b>нулевым символом</b> <code>'\\0'</code>. По нему стандартные строковые функции определяют конец текста."
+                },
+
+                {
+                    q:"Какой размер массива char нужен для хранения строки из 10 символов?",
+                    a:[
+                        "10",
+                        "11",
+                        "12",
+                        "9"
+                    ],
+                    correct:[1],
+                    exp:"Нужны 10 байт под сами символы и ещё 1 байт под завершающий <code>'\\0'</code>. Итого <b>11 байт</b>."
+                },
+
+                {
+                    q:"Что возвращает strlen?",
+                    a:[
+                        "Размер массива в памяти",
+                        "Количество символов до '\\0'",
+                        "Количество символов вместе с '\\0'",
+                        "Адрес строки"
+                    ],
+                    correct:[1],
+                    exp:"<code>strlen</code> считает символы до завершающего <code>'\\0'</code>, не включая его. Например, для <code>\"cat\"</code> результат равен 3."
+                },
+
+                {
+                    q:"Почему сравнивать две C-строки через == обычно неправильно?",
+                    a:[
+                        "Так сравниваются адреса, а не содержимое",
+                        "== работает только для int",
+                        "Это всегда синтаксическая ошибка",
+                        "Строки нельзя сравнивать вообще"
+                    ],
+                    correct:[0],
+                    exp:"При использовании в выражении массив строковых символов преобразуется в указатель. Поэтому <code>==</code> сравнивает <b>адреса</b>, а не символы. Для сравнения содержимого используют <code>strcmp</code>."
+                },
+
+                {
+                    q:"Что можно заключить о результате strcmp(a, b), если a лексикографически меньше b?",
+                    a:[
+                        "Результат положительный",
+                        "Результат отрицательный",
+                        "Результат обязательно равен -1",
+                        "Результат всегда 0"
+                    ],
+                    correct:[1],
+                    exp:"Если строка <code>a</code> меньше строки <code>b</code>, <code>strcmp</code> возвращает <b>отрицательное</b> значение. Конкретное число, например -1, стандартом не обещано."
+                },
+
+                {
+                    q:"Как проверить, что символ ch является цифрой от '0' до '9', не используя ctype.h?",
+                    a:[
+                        "ch >= '0' && ch <= '9'",
+                        "ch >= 0 && ch <= 9",
+                        "ch == '0'",
+                        "ch % 10 == 0"
+                    ],
+                    correct:[0],
+                    exp:"В обычной ASCII-ориентированной работе с C цифры образуют непрерывный диапазон от <code>'0'</code> до <code>'9'</code>, поэтому достаточно проверить границы."
+                },
+
+                {
+                    q:"Как в ASCII преобразовать заглавную латинскую букву в строчную вручную?",
+                    a:[
+                        "ch + 32",
+                        "ch - 'A' + 'a'",
+                        "ch - 32",
+                        "ch / 32"
+                    ],
+                    correct:[0,1],
+                    exp:"В ASCII расстояние между соответствующими заглавной и строчной латинскими буквами равно 32. Запись <code>ch - 'A' + 'a'</code> обычно понятнее, потому что не требует помнить число 32."
+                },
+
+                {
+                    q:"Какая функция POSIX автоматически выделяет память и копирует строку?",
+                    a:[
+                        "strcpy",
+                        "strdup",
+                        "memcpy",
+                        "strcat"
+                    ],
+                    correct:[1],
+                    exp:"<code>strdup</code> — POSIX-функция, которая выделяет память под копию строки и возвращает указатель на неё. Полученную память позже нужно освободить через <code>free</code>."
+                },
+
+                {
+                    q:"Почему gets() нельзя использовать в современном C-коде?",
+                    a:[
+                        "Она слишком медленная",
+                        "Она не знает размер буфера и может вызвать переполнение",
+                        "Она работает только с числами",
+                        "Она требует C++"
+                    ],
+                    correct:[1],
+                    exp:"<code>gets</code> не получает размер буфера и может записать больше данных, чем в него помещается. Из-за этой фундаментальной проблемы функцию удалили из стандарта C11."
+                },
+
+                {
+                    q:"Что обычно сохраняет fgets в конце прочитанной строки, если перевод строки поместился в буфер?",
+                    a:[
+                        "Только '\\0'",
+                        "'\\n' и затем '\\0'",
+                        "Пробел и '\\0'",
+                        "Ничего"
+                    ],
+                    correct:[1],
+                    exp:"Если <code>fgets</code> успела прочитать Enter, символ <code>'\\n'</code> сохраняется в строке, а после него ставится <code>'\\0'</code>. Поэтому перевод строки часто удаляют отдельно."
+                },
+
+                {
+                    q:"Какие утверждения о строках в C верны?",
+                    a:[
+                        "Строка представляется массивом char",
+                        "Можно обращаться к отдельным символам по индексу",
+                        "Выход за границы массива автоматически контролируется",
+                        "Конец строки обозначается '\\0'"
+                    ],
+                    correct:[0,1,3],
+                    exp:"Строка — это последовательность <code>char</code> с нулевым терминатором. Доступ по индексу возможен, но C <b>не выполняет автоматическую проверку границ</b>."
+                },
+
+                {
+                    q:"Как безопаснее прочитать строку с пробелами в буфер размером size?",
+                    a:[
+                        "scanf(\"%s\", str)",
+                        "fgets(str, size, stdin)",
+                        "gets(str)",
+                        "printf(\"%s\", str)"
+                    ],
+                    correct:[1],
+                    exp:"<code>fgets(str, size, stdin)</code> ограничивает количество читаемых символов и сохраняет пробелы, поэтому это стандартный безопасный способ чтения строки в буфер известного размера."
+                }
+            ]
+        },
+
+
+        /* ============================================================
+           МАТРИЦЫ
+           ============================================================ */
+
+        matrices: {
+            icon:"🔢",
+            name:"Матрицы",
+            q:[
+
+                {
+                    q:"Как объявить статическую матрицу 3×4 типа int?",
+                    a:[
+                        "int m[3][4];",
+                        "int m[4][3];",
+                        "int m[12];",
+                        "int **m;"
+                    ],
+                    correct:[0],
+                    exp:"В записи <code>int m[3][4]</code> первое измерение задаёт количество строк, второе — количество столбцов."
+                },
+
+                {
+                    q:"Что означает m[i][j]?",
+                    a:[
+                        "Элемент в строке i, столбце j",
+                        "Элемент в столбце i, строке j",
+                        "Адрес всей матрицы",
+                        "i-я строка целиком"
+                    ],
+                    correct:[0],
+                    exp:"Для привычного двумерного массива <code>m[i][j]</code> означает элемент на пересечении <b>строки i</b> и <b>столбца j</b>."
+                },
+
+                {
+                    q:"Какими способами можно представить динамическую матрицу в памяти?",
+                    a:[
+                        "Массив указателей на строки",
+                        "Сплошной одномерный блок памяти с вычислением индекса",
+                        "Массив указателей на столбцы",
+                        "Только статическим массивом"
+                    ],
+                    correct:[0,1,2],
+                    exp:"Матрицу можно хранить как набор отдельных строк, как один сплошной блок и в других формах. Способ хранения зависит от того, нужны ли непрерывная память, удобство доступа и т. д."
+                },
+
+                {
+                    q:"Как вычисляется элемент C[i][j] при умножении матриц A × B?",
+                    a:[
+                        "A[i][j] * B[i][j]",
+                        "Сумма A[i][k] * B[k][j] по всем k",
+                        "A[i][j] + B[i][j]",
+                        "A[j][i] * B[i][j]"
+                    ],
+                    correct:[1],
+                    exp:"Элемент результата — это <b>скалярное произведение</b> i-й строки A и j-го столбца B: <code>C[i][j] = Σ A[i][k] * B[k][j]</code>."
+                },
+
+                {
+                    q:"Как выполняется сложение двух матриц одинакового размера?",
+                    a:[
+                        "Поэлементно",
+                        "Через тройной цикл",
+                        "Только через рекурсию",
+                        "Матрицы нельзя складывать"
+                    ],
+                    correct:[0],
+                    exp:"При сложении соответствующие элементы складываются напрямую: <code>C[i][j] = A[i][j] + B[i][j]</code>. Достаточно двух циклов по строкам и столбцам."
+                },
+
+                {
+                    q:"Что произойдёт с размером матрицы M×N при повороте на 90°?",
+                    a:[
+                        "Останется M×N",
+                        "Станет N×M",
+                        "Станет квадратной",
+                        "Размер зависит только от значений"
+                    ],
+                    correct:[1],
+                    exp:"После поворота строки и столбцы меняются ролями, поэтому матрица <b>M×N превращается в N×M</b>."
+                },
+
+                {
+                    q:"Сколько вложенных циклов обычно используют для умножения двух квадратных матриц?",
+                    a:[
+                        "1",
+                        "2",
+                        "3",
+                        "4"
+                    ],
+                    correct:[2],
+                    exp:"Два цикла задают позицию элемента результата <code>i, j</code>, а третий проходит по <code>k</code> и накапливает сумму произведений."
+                },
+
+                {
+                    q:"Как можно выделить динамическую матрицу как массив указателей на строки?",
+                    a:[
+                        "Выделить массив указателей, затем каждую строку отдельно",
+                        "Одним malloc(rows)",
+                        "Только через calloc",
+                        "Динамически матрицы выделить нельзя"
+                    ],
+                    correct:[0],
+                    exp:"Сначала выделяют память под <b>массив указателей на строки</b>, затем для каждой строки отдельно выделяют массив элементов."
+                },
+
+                {
+                    q:"Как правильно освободить матрицу, выделенную как массив указателей на строки?",
+                    a:[
+                        "Только free(m)",
+                        "Сначала free каждой строки, затем free(m)",
+                        "Сначала free(m), затем строки",
+                        "Освобождать не нужно"
+                    ],
+                    correct:[1],
+                    exp:"Сначала освобождаются отдельные строки, а затем сам массив указателей. Это обратный порядок относительно выделения."
+                },
+
+                {
+                    q:"Как обычно обходят матрицу построчно?",
+                    a:[
+                        "Внешний цикл по строкам, внутренний по столбцам",
+                        "Внешний по столбцам, внутренний по строкам",
+                        "Одним циклом без индексов",
+                        "Только рекурсией"
+                    ],
+                    correct:[0],
+                    exp:"Построчный обход обычно строится так: внешний цикл фиксирует номер строки, внутренний перебирает её столбцы."
+                },
+
+                {
+                    q:"Что такое транспонирование матрицы?",
+                    a:[
+                        "Замена строк столбцами",
+                        "Поворот на 90°",
+                        "Удаление диагонали",
+                        "Умножение всех элементов на 2"
+                    ],
+                    correct:[0],
+                    exp:"При транспонировании элемент <code>A[i][j]</code> переходит в <code>B[j][i]</code>. Это отражение относительно главной диагонали."
+                },
+
+                {
+                    q:"Как вывести строку матрицы без лишнего пробела после последнего элемента?",
+                    a:[
+                        "Печатать пробел перед каждым элементом, кроме первого",
+                        "Всегда печатать пробел после элемента",
+                        "Использовать только printf(\"\\n\")",
+                        "Добавить пробел после последнего и удалить его позже"
+                    ],
+                    correct:[0],
+                    exp:"Удобный шаблон: перед элементом печатать разделитель только если <code>j > 0</code>. Тогда после последнего элемента пробела уже не будет."
+                }
+            ]
+        },
+
+
+        /* ============================================================
+           СТРУКТУРЫ
+           ============================================================ */
+
+        structs: {
+            icon:"🏗",
+            name:"Структуры",
+            q:[
+
+                {
+                    q:"Как обратиться к полю структуры через переменную s?",
+                    a:[
+                        "s.field",
+                        "s->field",
+                        "s::field",
+                        "*s.field"
+                    ],
+                    correct:[0],
+                    exp:"Оператор <code>.</code> используется, когда у нас есть <b>сама структура</b>. Оператор <code>-></code> используется для указателя на структуру."
+                },
+
+                {
+                    q:"Как обратиться к полю структуры через указатель p?",
+                    a:[
+                        "p.field",
+                        "p->field",
+                        "(*p).field",
+                        "*p.field"
+                    ],
+                    correct:[1,2],
+                    exp:"<code>p->field</code> и <code>(*p).field</code> эквивалентны. Скобки в варианте с точкой нужны, потому что приоритет операторов имеет значение."
+                },
+
+                {
+                    q:"Можно ли копировать структуры оператором присваивания?",
+                    a:[
+                        "Нет",
+                        "Да, присваивание копирует значения полей",
+                        "Только если структура содержит один элемент",
+                        "Только через memcpy"
+                    ],
+                    correct:[1],
+                    exp:"Структуры можно присваивать напрямую: <code>b = a;</code>. Это копирует значения их членов. Если внутри есть указатель, копируется именно сам адрес — глубокого копирования данных по адресу автоматически не происходит."
+                },
+
+                {
+                    q:"Можно ли сравнивать две структуры через оператор ==?",
+                    a:[
+                        "Да, всегда",
+                        "Нет",
+                        "Только если все поля int",
+                        "Только для маленьких структур"
+                    ],
+                    correct:[1],
+                    exp:"В C оператор <code>==</code> не определён для структур. Если нужно сравнить структуры, поля сравнивают отдельно или реализуют собственную функцию сравнения."
+                },
+
+                {
+                    q:"Какие операции непосредственно поддерживаются для структур?",
+                    a:[
+                        "Доступ через .",
+                        "Доступ через -> для указателя",
+                        "Присваивание одной структуры другой",
+                        "Арифметика + между двумя структурами"
+                    ],
+                    correct:[0,1,2],
+                    exp:"Для структур поддерживаются доступ к полям и присваивание. Обычная арифметика вроде <code>a + b</code> для структур не определена."
+                },
+
+                {
+                    q:"Как выделить память под массив из n структур типа struct Item?",
+                    a:[
+                        "malloc(n)",
+                        "malloc(n * sizeof(struct Item))",
+                        "malloc(sizeof(struct Item))",
+                        "calloc(n, sizeof(struct Item))"
+                    ],
+                    correct:[1,3],
+                    exp:"Нужно выделить память под <b>n элементов</b>. Подходят и <code>malloc(n * sizeof(struct Item))</code>, и <code>calloc(n, sizeof(struct Item))</code>."
+                },
+
+                {
+                    q:"Какие утверждения о структурах верны?",
+                    a:[
+                        "Структуру можно создать как обычную переменную",
+                        "Структуру можно выделить динамически",
+                        "Все поля структуры обязаны иметь один тип",
+                        "Структуры нельзя передавать в функции"
+                    ],
+                    correct:[0,1],
+                    exp:"Структура может существовать как обычная переменная или быть размещена динамически. Её поля как раз и предназначены для объединения <b>разных типов данных</b>. Структуры можно передавать в функции."
+                },
+
+                {
+                    q:"Что делает typedef в записи typedef struct {...} Item;?",
+                    a:[
+                        "Создаёт псевдоним типа",
+                        "Выделяет память",
+                        "Создаёт переменную",
+                        "Объявляет функцию"
+                    ],
+                    correct:[0],
+                    exp:"<code>typedef</code> создаёт <b>псевдоним типа</b>. После этого можно писать <code>Item item;</code>, не повторяя слово <code>struct</code>."
+                },
+
+                {
+                    q:"Как передать большую структуру в функцию без копирования всей структуры?",
+                    a:[
+                        "Передать по значению",
+                        "Передать указатель на структуру",
+                        "Передать имя структуры как строку",
+                        "Это невозможно"
+                    ],
+                    correct:[1],
+                    exp:"При передаче указателя копируется только сам адрес, а не вся структура. Поэтому для больших структур часто используют <code>const struct Item *p</code>, если менять данные не требуется."
+                },
+
+                {
+                    q:"Что произойдёт при изменении поля структуры через указатель p?",
+                    a:[
+                        "Изменится только копия",
+                        "Изменится объект, на который указывает p",
+                        "Всегда возникнет ошибка",
+                        "Изменится адрес p"
+                    ],
+                    correct:[1],
+                    exp:"Запись вроде <code>p->value = 10;</code> изменяет <b>сам объект</b>, на который указывает <code>p</code>."
+                },
+
+                {
+                    q:"Как обычно меняют местами две структуры одного типа?",
+                    a:[
+                        "Через временную переменную того же типа",
+                        "Через операцию swap() из стандарта C",
+                        "Только побитово",
+                        "Никак"
+                    ],
+                    correct:[0],
+                    exp:"Поскольку структуры поддерживают присваивание, обычный обмен выглядит так: <code>tmp = a; a = b; b = tmp;</code>. Стандартной функции <code>swap()</code> в C нет."
+                },
+
+                {
+                    q:"Для чего удобно использовать const в параметре-указателе на структуру?",
+                    a:[
+                        "Чтобы запретить функции изменять объект через этот указатель",
+                        "Чтобы автоматически выделить память",
+                        "Чтобы структура стала глобальной",
+                        "Чтобы указатель перестал существовать"
+                    ],
+                    correct:[0],
+                    exp:"Параметр вида <code>const struct Item *item</code> говорит, что функция получает доступ к объекту через указатель, но <b>не должна изменять его содержимое через этот указатель</b>."
+                }
+            ]
+        },
+
+
+        /* ============================================================
+           ЭКЗАМЕНАЦИОННЫЕ — НЕ МЕНЯЛ
+           ============================================================ */
+
+        widum: {
+            icon:"🎓",
+            name:"Экзаменационные",
+            note:"Будут на экзамене",
+            src:true,
+            q:[
+
+                {
+                    q:"Какие типы файлов существуют?",
+                    a:[
+                        "Универсальные",
+                        "Блочные",
+                        "Бинарные",
+                        "Текстовые"
+                    ],
+                    correct:[1,2,3],
+                    exp:"В C файлы делятся на <b>текстовые и бинарные</b> по способу интерпретации данных. В Unix-системах отдельно выделяют <b>блочные</b> устройства (диски) наряду с символьными. «Универсальных» файлов не бывает."
+                },
+
+                {
+                    q:"Что такое строки в языке C?",
+                    a:[
+                        "Строка — это объект",
+                        "Источник ошибок, так как нет защиты при выходе за границы",
+                        "Строка — это массив символов",
+                        "Можно получить доступ к отдельным символам"
+                    ],
+                    correct:[2,3],
+                    exp:"Строка в C — это <b>массив <code>char</code></b> с завершающим <code>'\\0'</code>. Доступ по индексу есть, но никакой проверки границ нет. Объектов в C не существует — это концепция ООП-языков."
+                },
+
+                {
+                    q:"Какие аргументы у main()?",
+                    a:[
+                        "main() не принимает аргументы",
+                        "int argc, char *argv[]",
+                        "char *argv[], int argc",
+                        "int argc, char **argv"
+                    ],
+                    correct:[1,3],
+                    exp:"Стандартная сигнатура: <b>сначала счётчик, потом массив строк</b>. Записи <code>char *argv[]</code> и <code>char **argv</code> эквивалентны. Порядок параметров менять нельзя."
+                },
+
+                {
+                    q:"Что является принципом структурного программирования?",
+                    a:[
+                        "Всё должно быть написано в одной функции",
+                        "Следует использовать только глобальные переменные",
+                        "Рекомендуется использовать классы",
+                        "Программа должна быть разбита на отдельные блоки или функции"
+                    ],
+                    correct:[3],
+                    exp:"Ключевая идея — <b>декомпозиция</b>: разбиение задачи на небольшие независимые блоки. Классы относятся к ООП, а монолитный код и глобальные переменные — наоборот, антипаттерны."
+                },
+
+                {
+                    q:"Каким режимом открыть файл для дозаписи в конец?",
+                    a:[
+                        "w+",
+                        "r",
+                        "w",
+                        "a"
+                    ],
+                    correct:[3],
+                    exp:"<code>a</code> (append) добавляет данные <b>в конец</b>, сохраняя существующее содержимое. Режимы <code>w</code> и <code>w+</code> обрезают файл до нуля, а <code>r</code> открывает только для чтения."
+                },
+
+                {
+                    q:"Как вернуть код ошибки и значение функции?",
+                    a:[
+                        "Функция может возвращать два значения",
+                        "Использовать исключения",
+                        "Через глобальную переменную",
+                        "Возврат кода ошибки, значение — через указатель"
+                    ],
+                    correct:[3],
+                    exp:"Стандартный приём в C: функция возвращает <b>статус</b>, а результат записывает по переданному указателю. Исключений в C нет, а глобальные переменные ломают переиспользуемость кода."
+                },
+
+                {
+                    q:"Что такое структурное программирование?",
+                    a:[
+                        "В нём используются классы",
+                        "В нём используются структуры",
+                        "В нём используются функции",
+                        "В нём используется декомпозиция и 3 базовые конструкции"
+                    ],
+                    correct:[2,3],
+                    exp:"Три базовые конструкции — <b>последовательность, ветвление и цикл</b>. Задача разбивается на функции. Слово «структуры» здесь не про <code>struct</code>, а про структуру программы."
+                },
+
+                {
+                    q:"Что такое компиляция?",
+                    a:[
+                        "Сжатие исходного кода",
+                        "Проверка стиля и форматирования кода",
+                        "Процесс преобразования исходного кода в исполняемый файл",
+                        "Запуск программы на выполнение"
+                    ],
+                    correct:[2],
+                    exp:"Компиляция <b>переводит</b> текст программы в машинный код. Запуск — это отдельный шаг, происходящий уже после сборки. Проверка стиля выполняется линтерами вроде <code>clang-format</code>."
+                },
+
+                {
+                    q:"Как происходит обработка аргументов командной строки?",
+                    a:[
+                        "Командная строка не поддерживается",
+                        "Используется глобальный массив",
+                        "Обрабатывается программистом с использованием argc и argv",
+                        "Система автоматически разбирает аргументы"
+                    ],
+                    correct:[2],
+                    exp:"Система лишь <b>передаёт</b> аргументы в <code>main</code> как массив строк. Разбор флагов, преобразование в числа, проверка корректности — всё это пишет программист вручную."
+                },
+
+                {
+                    q:"Что такое SSH и где применяется?",
+                    a:[
+                        "SSH — это протокол канального уровня",
+                        "SSH применяется для передачи гипертекста",
+                        "SSH (secure shell) — это сетевой протокол для защищённого управления удалёнными системами",
+                        "SSH применяется для безопасной передачи данных"
+                    ],
+                    correct:[2],
+                    exp:"SSH работает на <b>прикладном уровне</b> и обеспечивает шифрованный доступ к удалённой машине. Гипертекст передаёт HTTP. В Школе 21 SSH нужен для работы с Git по ключам."
+                },
+
+                {
+                    q:"Какое имя файла является валидным?",
+                    a:[
+                        "Любая последовательность букв, цифр и спец. символов",
+                        "Любая последовательность символов, кроме «/» и «\\0»",
+                        "Любая последовательность букв и цифр",
+                        "Имя должно быть не длиннее 8 символов"
+                    ],
+                    correct:[1],
+                    exp:"В Unix запрещены ровно два символа: <b>слеш</b> (разделитель пути) и <b>нулевой байт</b> (конец строки). Ограничение в 8 символов — это устаревшее правило MS-DOS."
+                },
+
+                {
+                    q:"Основные компоненты Unix?",
+                    a:[
+                        "Системные библиотеки",
+                        "Системные утилиты",
+                        "Графическая оболочка",
+                        "Ядро"
+                    ],
+                    correct:[0,1,3],
+                    exp:"Классическая архитектура: <b>ядро</b> управляет ресурсами, <b>библиотеки</b> дают программам API, <b>утилиты</b> обеспечивают работу пользователя. Графическая оболочка — необязательная надстройка, серверы работают без неё."
+                },
+
+                {
+                    q:"Как хранятся строки в памяти в C?",
+                    a:[
+                        "Хранятся в виде объекта",
+                        "Хранятся в бинарном дереве",
+                        "Хранятся как массив с последним символом «\\0»",
+                        "Хранятся как структура данных"
+                    ],
+                    correct:[2],
+                    exp:"Символы лежат в памяти <b>подряд</b>, а признаком конца служит нулевой байт. Длина отдельно нигде не хранится — поэтому <code>strlen</code> каждый раз проходит по всей строке."
+                },
+
+                {
+                    q:"Что такое компоновщик?",
+                    a:[
+                        "Переименовывает переменные",
+                        "Удаляет ненужные части программы",
+                        "Соединяет объектные файлы в единый исполняемый файл",
+                        "Проверяет грамматику языка"
+                    ],
+                    correct:[2],
+                    exp:"Компоновщик (linker) работает <b>после компилятора</b>: связывает объектные файлы между собой и подключает библиотеки. Ошибка «undefined reference» приходит именно от него."
+                },
+
+                {
+                    q:"Что НЕ является принципом структурного программирования?",
+                    a:[
+                        "Использование циклов",
+                        "Использование функций",
+                        "Использование глобальных переменных",
+                        "Использование goto"
+                    ],
+                    correct:[3],
+                    exp:"Структурное программирование — это управление <b>без <code>goto</code></b>: только последовательность, ветвление и цикл, плюс декомпозиция на функции. Глобальные переменные тоже считаются плохой практикой, но это уже про модульность и связность, а не про структуру управления. Если на экзамене один ответ — <b>goto</b>."
+                },
+
+                {
+                    q:"Как происходит обработка ошибок в C и нужно ли проверять выделение памяти?",
+                    a:[
+                        "В C нет встроенной поддержки исключений",
+                        "Нужно проверять результат malloc",
+                        "malloc не всегда выделяет память",
+                        "Ошибки обрабатываются автоматически"
+                    ],
+                    correct:[0,1,2],
+                    exp:"В C ошибки передаются через <b>возвращаемые значения</b> и <code>errno</code>. <code>malloc</code> может вернуть <code>NULL</code> при нехватке памяти, поэтому проверка обязательна. Ничего автоматического здесь нет."
+                },
+
+                {
+                    q:"Какие операции можно проводить над структурами?",
+                    a:[
+                        "Можно обращаться с помощью операций . и ->",
+                        "Можно прибавлять указатель к структуре",
+                        "Можно сравнивать структуры напрямую",
+                        "Можно копировать структуры присваиванием"
+                    ],
+                    correct:[0,3],
+                    exp:"Доступ к полям и копирование целиком <b>разрешены</b>. А вот сравнение через <code>==</code> компилятор не пропустит, и арифметика со структурами тоже недоступна."
+                },
+
+                {
+                    q:"В чём разница между git и GitLab?",
+                    a:[
+                        "Git — это система управления версиями, а GitLab — веб-сервис для размещения репозиториев",
+                        "Git и GitLab — одно и то же",
+                        "GitLab — это клиент для Git",
+                        "Git — это веб-интерфейс, а GitLab — язык программирования"
+                    ],
+                    correct:[0],
+                    exp:"<b>Git</b> — консольная программа для контроля версий, работает локально. <b>GitLab</b> — платформа, которая хранит репозитории на сервере и добавляет CI/CD, задачи и код-ревью."
+                },
+
+                {
+                    q:"Укажите верные утверждения о структурах в C",
+                    a:[
+                        "В C для struct нужно динамически выделять память",
+                        "Для struct можно выделять как статически, так и динамически память",
+                        "Можно менять тип переменных",
+                        "Структуры нельзя использовать в функциях"
+                    ],
+                    correct:[1,2],
+                    exp:"Структуру можно объявить <b>обычной переменной</b> (память на стеке) или выделить через <code>malloc</code> (куча). Поля описываются произвольными типами при объявлении структуры."
+                },
+
+                {
+                    q:"Что такое препроцессор в C?",
+                    a:[
+                        "Выполняет замену макросов и вставку текстов перед компиляцией",
+                        "Преобразует код в машинные инструкции",
+                        "Запускает программу",
+                        "Оптимизирует бинарный файл"
+                    ],
+                    correct:[0],
+                    exp:"Препроцессор работает <b>до компиляции</b> и обрабатывает директивы с <code>#</code>: подставляет <code>#include</code>, раскрывает <code>#define</code>, обрабатывает условную компиляцию. Это чисто текстовые преобразования."
+                },
+
+                {
+                    q:"Какая функция позволяет скопировать строку с выделением памяти под новую строку?",
+                    a:[
+                        "memcpy",
+                        "strcpy",
+                        "strdup",
+                        "strconcat"
+                    ],
+                    correct:[2],
+                    exp:"<code>strdup</code> = duplicate: выделяет память нужного размера <b>и</b> копирует строку. Результат обязательно освобождать через <code>free</code>. Функции <code>strconcat</code> в стандарте нет."
+                },
+
+                {
+                    q:"Что вернёт strcmp(\"adcb\", \"abc\")?",
+                    a:[
+                        "0",
+                        "Положительное число",
+                        "-1",
+                        "1"
+                    ],
+                    correct:[1],
+                    exp:"Сравнение идёт посимвольно: 'a' = 'a', затем <b>'d' против 'b'</b>. Код 'd' больше кода 'b', поэтому результат положительный. Конкретное значение стандартом не задано."
+                },
+
+                {
+                    q:"Какие существуют способы представления матрицы в памяти?",
+                    a:[
+                        "Двумерный массив",
+                        "Связанный список",
+                        "Массив указателей на столбцы",
+                        "Массив указателей на строки"
+                    ],
+                    correct:[0,2,3],
+                    exp:"Все три варианта дают <b>доступ по индексу за O(1)</b>. Связанный список для матрицы неэффективен: чтобы добраться до элемента, придётся идти по цепочке."
+                },
+
+                {
+                    q:"Какие существуют функции для работы с памятью?",
+                    a:[
+                        "realloc",
+                        "free",
+                        "calloc",
+                        "malloc"
+                    ],
+                    correct:[0,1,2,3],
+                    exp:"Полный набор из <code>&lt;stdlib.h&gt;</code>: <code>malloc</code> выделяет, <code>calloc</code> выделяет с обнулением, <code>realloc</code> изменяет размер, <code>free</code> освобождает."
+                }
+            ]
+        },
+
+
+        /* ============================================================
+           ЭКЗАМЕН
+           Вопросы с листа, который реально спрашивают на экзамене
+           ============================================================ */
+
+        exam: {
+            icon:"🎯",
+            name:"100% экзамен",
+            note:"Вопросы 100% будут на экзамене; придуманные варианты отмечены",
+            q:[
+                {
+                    q:"Какие цепочки преобразований пройдут без потери информации?",
+                    a:[
+                        "unsigned char → unsigned short → unsigned int → unsigned long",
+                        "double → long double → float",
+                        "char → short → int → long"
+                    ],
+                    correct:[0,2],
+                    exp:"Для обычной экзаменационной платформы ожидаются <b>1 и 3</b>: диапазоны целых типов в этих цепочках не сужаются. Переход <code>long double → float</code> может потерять точность или выйти за диапазон. Строго по стандарту C цепочка с обычным <code>char</code> зависит от его знаковости и диапазона <code>short</code>; одного возрастания ранга недостаточно для универсального вывода."
+                },
+                {
+                    q:"Корректные способы задания одномерного массива.",
+                    note:"Вопрос 100% будет на экзамене. Варианты ответов придуманы для тренировки.",
+                    a:[
+                        "int a[10];",
+                        "int a[] = {1, 2, 3};",
+                        "int *a = malloc(10 * sizeof *a);",
+                        "int a;"
+                    ],
+                    correct:[0,1,2],
+                    exp:"<code>int a[10];</code> — массив фиксированного размера. <code>int a[] = {1, 2, 3};</code> — размер определяется по инициализатору. <code>int a[n];</code> — массив переменной длины внутри функции, если реализация поддерживает VLA и <code>n &gt; 0</code>. Динамический вариант: <code>int *a = malloc(n * sizeof *a);</code> при корректном размере и успешном выделении; после работы нужен <code>free(a);</code>."
+                },
+                {
+                    q:"Какие существуют функции для работы с памятью, какие параметры они принимают и что возвращают?",
+                    note:"Вопрос 100% будет на экзамене. Варианты ответов придуманы для тренировки.",
+                    a:[
+                        "malloc(size) принимает размер в байтах и возвращает указатель на выделенную память или NULL при неудаче",
+                        "calloc(count, size) принимает число элементов и размер каждого, обнуляет выделенную память и возвращает указатель или NULL при неудаче",
+                        "realloc(ptr, size) принимает прежний указатель и новый размер; при ненулевом размере возвращает указатель на изменённый блок или NULL при неудаче",
+                        "free(ptr) принимает указатель на выделенный блок, освобождает его и ничего не возвращает",
+                        "malloc(size) обязательно заполняет выделенную память нулями",
+                        "free(ptr) возвращает 0 при успешном освобождении памяти"
+                    ],
+                    correct:[0,1,2,3],
+                    exp:"<code>malloc(size)</code> — размер в байтах; возвращает указатель на неинициализированный блок или <code>NULL</code> при неудаче. <code>calloc(count, size)</code> — число элементов и размер каждого; возвращает указатель на обнулённый блок или <code>NULL</code>. <code>realloc(ptr, size)</code> — прежний указатель и новый размер; при ненулевом размере возвращает указатель на изменённый блок или <code>NULL</code> при неудаче, оставляя старый блок доступным. <code>free(ptr)</code> — освобождает блок, ничего не возвращает.<br><br><code>memcpy(dest, src, n)</code> копирует <code>n</code> байт между неперекрывающимися областями; <code>memmove(dest, src, n)</code> допускает перекрытие. Обе возвращают <code>dest</code>. <code>memset(dest, c, n)</code> заполняет <code>n</code> байт значением <code>c</code>, преобразованным в <code>unsigned char</code>, возвращает <code>dest</code>. <code>memcmp(a, b, n)</code> сравнивает <code>n</code> байт и возвращает число меньше, равное или больше нуля."
+                },
+                {
+                    q:"Какое значение возвращает scanf()? Почему передают именно адреса переменных?",
+                    note:"Вопрос 100% будет на экзамене. Варианты ответов придуманы для тренировки.",
+                    a:[
+                        "Возвращает количество успешно выполненных присваиваний, а при ошибке ввода до первого преобразования — EOF",
+                        "Возвращает количество прочитанных символов",
+                        "Адреса нужны, чтобы scanf могла записать результат в переменные вызывающего кода",
+                        "Адреса нужны, потому что аргументы функций в C передаются по ссылке"
+                    ],
+                    correct:[0,2],
+                    exp:"<code>scanf</code> возвращает <b>количество успешно выполненных присваиваний</b>. При несовпадении первого значения с форматом может вернуть <code>0</code>; при ошибке ввода до первого преобразования — <code>EOF</code>. Аргументы в C передаются по значению, поэтому для записи результата в переменную передают её адрес, например <code>scanf(\"%d\", &amp;n)</code>."
+                },
+                {
+                    q:"В чём отличие регулярного выражения (regex) от wildcard?",
+                    note:"Вопрос 100% будет на экзамене. Варианты ответов придуманы для тренировки.",
+                    a:[
+                        "В regex символ * сам по себе означает любую последовательность символов, как в wildcard",
+                        "В wildcard символ * обычно обозначает любую последовательность символов, а ? — один символ",
+                        "Regex и wildcard — два названия одного языка шаблонов с одинаковыми правилами",
+                        "В regex символ * повторяет предыдущий элемент ноль или более раз"
+                    ],
+                    correct:[1,3],
+                    exp:"Это разные языки шаблонов. В <b>wildcard</b> (масках имён файлов) <code>*</code> обычно обозначает любую последовательность символов, а <code>?</code> — один символ. В <b>regex</b> <code>.</code> обозначает любой символ (с оговорками для перевода строки), а <code>*</code> повторяет предыдущий элемент ноль или более раз. Например, маске <code>*.c</code> соответствует regex <code>^.*\\.c$</code> для обычного имени файла. Особые правила для путей и скрытых файлов зависят от инструмента."
+                },
+                {
+                    q:"Какие функции для работы с регулярными выражениями представлены в glibc?",
+                    note:"Вопрос 100% будет на экзамене. Варианты ответов придуманы для тренировки.",
+                    a:["regcomp()", "regexec()", "regfree()", "regex_match()"],
+                    correct:[0,1,2],
+                    exp:"На листе перечислены <b><code>regcomp()</code>, <code>regexec()</code>, <code>regfree()</code></b>. Они компилируют регулярное выражение, проверяют совпадение и освобождают память соответственно. Также есть <code>regerror()</code> для получения текста ошибки. Объявления находятся в <code>&lt;regex.h&gt;</code>."
+                },
+                {
+                    q:"Какие существуют функции преобразования типов?",
+                    a:["catstr", "atol", "ascii-to-int", "atoi"],
+                    correct:[1,3],
+                    exp:"<code>atol</code> и <code>atoi</code> из <code>&lt;stdlib.h&gt;</code> преобразуют строку в <code>long</code> и <code>int</code>. Стандартных функций C с именами <code>catstr</code> и <code>ascii-to-int</code> нет."
+                },
+                {
+                    q:"Как осуществляется инициализация матрицы в C?",
+                    a:[
+                        "Использование calloc для инициализации матрицы",
+                        "Цикл for для каждого элемента матрицы",
+                        "malloc без последующей инициализации",
+                        "scanf() для ввода элементов с клавиатуры"
+                    ],
+                    correct:[0,1,3],
+                    exp:"Здесь под инициализацией понимается начальное заполнение матрицы. <code>calloc</code> обнуляет байты выделенного блока (для целочисленных элементов это нули); в цикле можно присвоить значения каждому элементу, а через <code>scanf</code> — прочитать их. Один <code>malloc</code> значения элементов не задаёт."
+                },
+                {
+                    q:"Выбери корректные способы инициализации матрицы в C.",
+                    a:[
+                        "int[2][2] mat = calloc(2*2, sizeof(int*));",
+                        "int mat[2][2] = {{1,2}, {3,4}};",
+                        "int **mat = calloc(2, sizeof(int*)); for (...) { mat[i] = calloc(2, sizeof(int)); }",
+                        "int *mat = calloc(2*2, sizeof(int));"
+                    ],
+                    correct:[1,2,3],
+                    exp:"Первый вариант неверен: в C размеры массива указывают после имени, и массив нельзя инициализировать указателем от <code>calloc</code>. Второй — двумерный массив с инициализатором. Третий — массив указателей на отдельно выделенные строки; <code>for (...)</code> на листе обозначает сокращённую запись цикла по строкам, а не готовый компилируемый код. Четвёртый — одномерный динамический массив для хранения матрицы. Выделение памяти должно быть успешным."
+                },
+                {
+                    q:"Что делает strcat() в string.h?",
+                    note:"Вопрос 100% будет на экзамене. Варианты ответов придуманы для тренировки.",
+                    a:[
+                        "Сравнивает две строки и возвращает результат сравнения",
+                        "Копирует строку src в dest, заменяя прежнее содержимое dest",
+                        "Дописывает строку src в конец dest и возвращает указатель на dest",
+                        "Возвращает длину строки без завершающего нулевого символа"
+                    ],
+                    correct:[2],
+                    exp:"<code>strcat(dest, src)</code> <b>дописывает строку src в конец dest</b>, включая завершающий <code>'\\0'</code>, и возвращает <code>dest</code>. В <code>dest</code> должно хватать места; строки не должны перекрываться. Сравнение строк выполняет <code>strcmp</code>, не <code>strcat</code>."
+                },
+                {
+                    q:"Что делает realloc?",
+                    a:[
+                        "Создаёт копию ранее выделенного блока памяти",
+                        "Изменяет размер ранее выделенного блока",
+                        "Выделяет новый блок памяти",
+                        "Освобождает память"
+                    ],
+                    correct:[1,2],
+                    exp:"На листе отмечены <b>2 и 3</b>. Назначение <code>realloc</code> — изменить размер выделенного блока. Он <b>может</b> выделить блок по новому адресу, перенести данные и освободить старый, но может оставить адрес прежним: новый блок не обязателен. Сохраняется содержимое в пределах меньшего из старого и нового размеров. При неудаче и ненулевом размере возвращается <code>NULL</code>, старый блок остаётся доступным. Вариант «освобождает память» описывает возможную часть переноса, а не самостоятельное назначение функции; для обычного освобождения используют <code>free</code>."
+                },
+                {
+                    q:"Выбери верные утверждения о типе int * const ptr.",
+                    a:[
+                        "Указатель нельзя изменить",
+                        "Нельзя изменить значение, на которое указывает указатель",
+                        "Можно изменить значение",
+                        "Указатель можно изменить"
+                    ],
+                    correct:[0,2],
+                    exp:"<code>int * const ptr</code> — константный <b>указатель</b> на изменяемый <code>int</code>. Присвоить другой адрес самому <code>ptr</code> нельзя, а изменить значение через <code>*ptr</code> можно."
+                },
+                {
+                    q:"Что делает short в C?",
+                    a:["Занимает 2 байта", "4 байта", "1 байт", "Является беззнаковым"],
+                    correct:[0],
+                    exp:"На типичной экзаменационной платформе <code>short</code> занимает <b>2 байта</b>. Это знаковый целый тип; беззнаковый вариант — <code>unsigned short</code>. Стандарт C задаёт минимальный диапазон, но не требует ровно двух байт на каждой платформе."
+                },
+                {
+                    q:"Что делает модификатор const?",
+                    note:"В четвёртом варианте слово «изменены» прочитано неуверенно; ответ для этого варианта указан при таком прочтении.",
+                    a:[
+                        "Переменная с типом const хранится в памяти после освобождения",
+                        "Переменной с const не может быть присвоено другое значение",
+                        "Переменную можно прочитать только один раз",
+                        "Переменные с типом const не могут быть изменены программой во время выполнения"
+                    ],
+                    correct:[1,3],
+                    exp:"Для объекта, объявленного с <code>const</code>, ожидаются <b>2 и 4</b>: после инициализации присваивать ему другое значение нельзя. Читать его можно сколько угодно раз, поэтому вариант 3 неверен. <code>const</code> не сохраняет объект после освобождения памяти. Четвёртый вариант требует сверки одного слова с оригиналом: здесь он прочитан как запрет изменения."
+                },
+                {
+                    q:"Что НЕ является принципом структурного программирования?",
+                    a:[
+                        "Использование циклов",
+                        "Использование функций",
+                        "Использование глобальных переменных",
+                        "Использование goto"
+                    ],
+                    correct:[3],
+                    exp:"При одном варианте ответа ожидается <b>использование goto</b>: структурное программирование строит управление на последовательности, ветвлении и цикле без произвольных переходов. Глобальные переменные относятся к организации данных и зависимостей. Официальный ключ экзамена здесь не приложен."
+                },
+                {
+                    q:"Укажите диапазон unsigned short int.",
+                    note:"Вопрос восстановлен по памяти, не с листа: тип unsigned short int или unsigned char пока не уточнён; варианты дополнены для тренировки.",
+                    a:["−32768 … 32767", "0 … 255", "−65535 … 65535", "0 … 65535"],
+                    correct:[3],
+                    exp:"Для <b>16-битного unsigned short int</b> диапазон — <b>0 … 65535</b>. Для <b>8-битного unsigned char</b> — <b>0 … 255</b>. Точный диапазон зависит от реализации и задаётся <code>USHRT_MAX</code> или <code>UCHAR_MAX</code> из <code>&lt;limits.h&gt;</code>. Здесь сохранён вариант вопроса с unsigned short int; без уточнения исходного типа нельзя восстановить его экзаменационный ответ."
+                },
+                {
+                    q:"Как можно обращаться к ячейкам матрицы, заданной одномерным динамическим массивом?",
+                    a:["mat[offset]", "mat[i][j]", "mat[i*cols+j]"],
+                    correct:[0,2],
+                    exp:"При построчном хранении матрицы в <code>int *mat</code> смещение элемента равно <code>offset = i * cols + j</code>, где <code>cols</code> — число столбцов, а индексы начинаются с нуля. Поэтому верны <b><code>mat[offset]</code></b> и <b><code>mat[i*cols+j]</code></b> при допустимых индексах. <code>mat[i][j]</code> неверно: <code>mat[i]</code> уже имеет тип <code>int</code>, и второй индекс к нему неприменим."
+                }
+            ]
+        }
+    };
+
+
+    /* ============================================================
+       THEME / FONT
+       ============================================================ */
+
+    const root = document.documentElement;
+
+    const themeSelect = document.getElementById("themeSelect");
+    const fontSlider = document.getElementById("fontSlider");
+    const fontVal = document.getElementById("fontVal");
+
+    function setTheme(theme) {
+        root.setAttribute("data-theme", theme);
+
+        themeSelect.value = theme;
+
+        try {
+            localStorage.setItem(
+                "c-practice-quiz-theme",
+                theme
+            );
+        } catch (e) {}
+    }
+
+    function setFontSize(val) {
+        root.style.setProperty(
+            "--fs-base",
+            val + "px"
+        );
+
+        fontVal.textContent = val;
+        fontSlider.value = val;
+
+        try {
+            localStorage.setItem(
+                "c-practice-quiz-font",
+                val
+            );
+        } catch (e) {}
+    }
+
+    themeSelect.addEventListener(
+        "change",
+        function () {
+            setTheme(this.value);
+        }
+    );
+
+    fontSlider.addEventListener(
+        "input",
+        function () {
+            setFontSize(this.value);
+        }
+    );
+
+    (function () {
+        let savedTheme = null;
+        let savedFont = null;
+
+        try {
+            savedTheme =
+                localStorage.getItem(
+                    "c-practice-quiz-theme"
+                );
+
+            savedFont =
+                localStorage.getItem(
+                    "c-practice-quiz-font"
+                );
+        } catch (e) {}
+
+        setTheme(
+            savedTheme || "catppuccin"
+        );
+
+        setFontSize(
+            savedFont || "15"
+        );
+    })();
+
+
+    /* ============================================================
+       HELPERS
+       ============================================================ */
+
+    const KEYS = [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+    ];
+
+    const $ = id =>
+        document.getElementById(id);
+
+    const screens = {
+        menu: $("menu"),
+        quiz: $("quiz"),
+        results: $("results")
+    };
+
+    let session = null;
+
+
+    function show(name) {
+        for (const k in screens) {
+            screens[k].classList.toggle(
+                "hidden",
+                k !== name
+            );
+        }
+
+        window.scrollTo({
+            top:0,
+            behavior:"instant"
+        });
+    }
+
+
+    function shuffle(a) {
+        for (
+            let i = a.length - 1;
+            i > 0;
+            i--
+        ) {
+            const j =
+                Math.floor(
+                    Math.random() * (i + 1)
+                );
+
+            [
+                a[i],
+                a[j]
+            ] = [
+                a[j],
+                a[i]
+            ];
+        }
+
+        return a;
+    }
+
+
+    function plural(
+        n,
+        one,
+        few,
+        many
+    ) {
+        const m10 = n % 10;
+        const m100 = n % 100;
+
+        if (
+            m10 === 1 &&
+            m100 !== 11
+        ) {
+            return one;
+        }
+
+        if (
+            m10 >= 2 &&
+            m10 <= 4 &&
+            (
+                m100 < 10 ||
+                m100 >= 20
+            )
+        ) {
+            return few;
+        }
+
+        return many;
+    }
+
+
+    function el(
+        tag,
+        cls,
+        txt
+    ) {
+        const n =
+            document.createElement(tag);
+
+        if (cls) {
+            n.className = cls;
+        }
+
+        if (txt !== undefined) {
+            n.textContent = txt;
+        }
+
+        return n;
+    }
+
+
+    /* ============================================================
+       MENU
+       ============================================================ */
+
+    const ACTUAL_KEYS = ["exam", "widum"];
+
+    const ARCHIVE_KEYS =
+        Object.keys(BANK).filter(
+            k => !ACTUAL_KEYS.includes(k)
+        );
+
+    let menuTab = "actual";
+
+    function buildMenu(keys) {
+        const grid =
+            $("topicGrid");
+
+        grid.replaceChildren();
+
+        for (const key of keys) {
+
+            const t =
+                BANK[key];
+
+            const b =
+                el(
+                    "button",
+                    "topic" +
+                    (
+                        t.src
+                            ? " special"
+                            : ""
+                    )
+                );
+
+            b.append(
+                el(
+                    "span",
+                    "t-icon",
+                    t.icon
+                ),
+
+                el(
+                    "div",
+                    "t-name",
+                    t.name
+                ),
+
+                el(
+                    "div",
+                    "t-count",
+                    t.q.length +
+                    " " +
+                    plural(
+                        t.q.length,
+                        "вопрос",
+                        "вопроса",
+                        "вопросов"
+                    )
+                )
+            );
+
+            if (t.note) {
+                b.appendChild(
+                    el(
+                        "div",
+                        "t-note",
+                        "⚠ " + t.note
+                    )
+                );
+            }
+
+            b.addEventListener(
+                "click",
+                () => {
+
+                    const qs =
+                        t.q.map(
+                            q => ({
+                                ...q,
+                                _topic:t.name,
+                                _src:!!t.src
+                            })
+                        );
+
+                    startQuiz(
+                        t.name,
+                        shuffle(qs)
+                    );
+                }
+            );
+
+            grid.appendChild(b);
+        }
+    }
+
+
+    function renderMenu() {
+        const archive =
+            menuTab === "archive";
+
+        buildMenu(
+            archive
+                ? ARCHIVE_KEYS
+                : ACTUAL_KEYS
+        );
+
+        $("tabActual").classList.toggle(
+            "active",
+            !archive
+        );
+
+        $("tabArchive").classList.toggle(
+            "active",
+            archive
+        );
+
+        $("menuHint").textContent =
+            archive
+                ? "Эти разделы на экзамене не нужны — оставлены для истории."
+                : "";
+    }
+
+
+    $("tabActual").addEventListener(
+        "click",
+        () => {
+            menuTab = "actual";
+            renderMenu();
+        }
+    );
+
+
+    $("tabArchive").addEventListener(
+        "click",
+        () => {
+            menuTab = "archive";
+            renderMenu();
+        }
+    );
+
+
+    $("rndStart").addEventListener(
+        "click",
+        () => {
+
+            const want =
+                Math.max(
+                    5,
+                    Math.min(
+                        150,
+                        parseInt(
+                            $("rndCount").value
+                        ) || 20
+                    )
+                );
+
+            const useArchive =
+                $("rndArchive").checked;
+
+            const pools = [];
+
+            const keys =
+                ACTUAL_KEYS.concat(
+                    useArchive
+                        ? ARCHIVE_KEYS
+                        : []
+                );
+
+            for (const key of keys) {
+
+                pools.push(
+                    BANK[key].q.map(
+                        q => ({
+                            ...q,
+                            _topic:BANK[key].name,
+                            _src:!!BANK[key].src
+                        })
+                    )
+                );
+            }
+
+            const per =
+                Math.ceil(
+                    want / pools.length
+                );
+
+            let picked = [];
+
+            pools.forEach(
+                p => {
+                    picked =
+                        picked.concat(
+                            shuffle(
+                                p.slice()
+                            ).slice(0, per)
+                        );
+                }
+            );
+
+            picked =
+                shuffle(picked).slice(
+                    0,
+                    want
+                );
+
+            if (!picked.length) {
+                alert(
+                    "Нет доступных вопросов."
+                );
+
+                return;
+            }
+
+            startQuiz(
+                "🎲 Случайный набор",
+                picked,
+                true
+            );
+        }
+    );
+
+
+    /* ============================================================
+       QUIZ
+       ============================================================ */
+
+    function startQuiz(
+        title,
+        questions,
+        showTopic
+    ) {
+        session = {
+            title,
+            questions,
+            showTopic:!!showTopic,
+            idx:0,
+            ok:0,
+            bad:0,
+            log:[]
+        };
+
+        $("quizTitle").textContent =
+            title;
+
+        $("stack").replaceChildren();
+
+        updateBar();
+
+        show("quiz");
+
+        addQuestionCard();
+    }
+
+
+    function updateBar() {
+
+        const s =
+            session;
+
+        $("pillOk").textContent =
+            "✓ " + s.ok;
+
+        $("pillBad").textContent =
+            "✗ " + s.bad;
+
+        $("progFill").style.width =
+            (
+                s.idx /
+                s.questions.length *
+                100
+            ) + "%";
+    }
+
+
+    function addQuestionCard() {
+
+        const s =
+            session;
+
+        const q =
+            s.questions[s.idx];
+
+        const multi =
+            q.correct.length > 1;
+
+        const num =
+            s.idx;
+
+        const card =
+            el(
+                "div",
+                "card"
+            );
+
+        card.dataset.idx =
+            num;
+
+
+        /* ------------------------------------------------------------
+           TOP TAGS
+           ------------------------------------------------------------ */
+
+        const top =
+            el(
+                "div",
+                "q-top"
+            );
+
+        top.appendChild(
+            el(
+                "span",
+                "q-num",
+                `Вопрос ${num + 1} / ${s.questions.length}`
+            )
+        );
+
+        if (multi) {
+            top.appendChild(
+                el(
+                    "span",
+                    "tag multi",
+                    "Несколько ответов"
+                )
+            );
+        }
+
+        if (q._src) {
+            top.appendChild(
+                el(
+                    "span",
+                    "tag src",
+                    "widum.ru/s21/"
+                )
+            );
+        }
+
+        if (
+            s.showTopic &&
+            q._topic &&
+            !q._src
+        ) {
+            top.appendChild(
+                el(
+                    "span",
+                    "tag topic",
+                    q._topic
+                )
+            );
+        }
+
+        card.appendChild(top);
+
+
+        /* ------------------------------------------------------------
+           QUESTION
+           ------------------------------------------------------------ */
+
+        card.appendChild(
+            el(
+                "div",
+                "q-text",
+                q.q
+            )
+        );
+
+        if (q.note) {
+            card.appendChild(el("div", "menu-hint", q.note));
+        }
+
+
+        /* ------------------------------------------------------------
+           OPTIONS
+           ------------------------------------------------------------ */
+
+        const opts =
+            el(
+                "div",
+                "opts"
+            );
+
+        const picked = [];
+        const btns = [];
+
+        q.a.forEach(
+            (text, i) => {
+
+                const b =
+                    el(
+                        "button",
+                        "opt"
+                    );
+
+                b.append(
+                    el(
+                        "span",
+                        "okey",
+                        KEYS[i]
+                    ),
+
+                    el(
+                        "span",
+                        "otext",
+                        text
+                    ),
+
+                    el(
+                        "span",
+                        "omark"
+                    )
+                );
+
+                b.addEventListener(
+                    "click",
+                    () => {
+
+                        if (
+                            card.dataset.done
+                        ) {
+                            return;
+                        }
+
+                        if (multi) {
+
+                            const p =
+                                picked.indexOf(i);
+
+                            if (p === -1) {
+                                picked.push(i);
+                                b.classList.add(
+                                    "sel"
+                                );
+                            } else {
+                                picked.splice(
+                                    p,
+                                    1
+                                );
+
+                                b.classList.remove(
+                                    "sel"
+                                );
+                            }
+
+                            checkBtn.disabled =
+                                picked.length === 0;
+
+                        } else {
+
+                            picked.length = 0;
+                            picked.push(i);
+
+                            reveal();
+                        }
+                    }
+                );
+
+                btns.push(b);
+                opts.appendChild(b);
+            }
+        );
+
+        card.appendChild(opts);
+
+
+        /* ------------------------------------------------------------
+           CHECK BUTTON
+           ------------------------------------------------------------ */
+
+        const checkWrap =
+            el(
+                "div",
+                "next-wrap"
+            );
+
+        const checkBtn =
+            el(
+                "button",
+                "primary next-btn",
+                "Проверить"
+            );
+
+        checkBtn.disabled = true;
+        checkBtn.addEventListener("click", reveal);
+
+        if (multi) {
+            checkWrap.appendChild(
+                checkBtn
+            );
+
+            card.appendChild(
+                checkWrap
+            );
+        }
+
+
+        $("stack").appendChild(card);
+
+        card.scrollIntoView({
+            behavior:"smooth",
+            block:"center"
+        });
+
+
+        /* ------------------------------------------------------------
+           REVEAL
+           ------------------------------------------------------------ */
+
+        function reveal() {
+
+            if (
+                card.dataset.done
+            ) {
+                return;
+            }
+
+            card.dataset.done =
+                "1";
+
+            card.classList.add(
+                "done"
+            );
+
+            checkWrap.remove();
+
+
+            const right =
+                q.correct
+                    .slice()
+                    .sort()
+                    .join(",");
+
+            const mine =
+                picked
+                    .slice()
+                    .sort()
+                    .join(",");
+
+            const isOk =
+                right === mine;
+
+
+            btns.forEach(
+                (b, i) => {
+
+                    b.disabled =
+                        true;
+
+                    b.classList.remove(
+                        "sel"
+                    );
+
+                    const mark =
+                        b.querySelector(
+                            ".omark"
+                        );
+
+                    if (
+                        q.correct.includes(i)
+                    ) {
+
+                        if (
+                            picked.includes(i)
+                        ) {
+
+                            b.classList.add(
+                                "right"
+                            );
+
+                            mark.textContent =
+                                "✓";
+
+                        } else {
+
+                            b.classList.add(
+                                "miss"
+                            );
+
+                            mark.textContent =
+                                "!";
+                        }
+
+                    } else if (
+                        picked.includes(i)
+                    ) {
+
+                        b.classList.add(
+                            "bad"
+                        );
+
+                        mark.textContent =
+                            "✗";
+                    }
+                }
+            );
+
+
+            if (isOk) {
+                s.ok++;
+            } else {
+                s.bad++;
+            }
+
+
+            s.log.push({
+                q:q.q,
+                ok:isOk
+            });
+
+
+            /* --------------------------------------------------------
+               EXPLANATION
+               -------------------------------------------------------- */
+
+            const exp =
+                el(
+                    "div",
+                    "exp " +
+                    (
+                        isOk
+                            ? "ok"
+                            : "no"
+                    )
+                );
+
+            exp.appendChild(
+                el(
+                    "div",
+                    "exp-head",
+                    isOk
+                        ? "✓ Верно!"
+                        : "✗ Неверно"
+                )
+            );
+
+
+            const body =
+                el(
+                    "div",
+                    "exp-body"
+                );
+
+
+            const rl =
+                el(
+                    "div",
+                    "exp-right"
+                );
+
+            const rb =
+                el("b");
+
+            rb.textContent =
+                q.correct.length > 1
+                    ? "Правильные ответы: "
+                    : "Правильный ответ: ";
+
+            rl.appendChild(rb);
+
+            rl.appendChild(
+                document.createTextNode(
+                    q.correct
+                        .map(
+                            i =>
+                                KEYS[i] +
+                                ") " +
+                                q.a[i]
+                        )
+                        .join("  ·  ")
+                )
+            );
+
+            body.appendChild(rl);
+
+
+            const why =
+                el(
+                    "div",
+                    "exp-why"
+                );
+
+            why.innerHTML =
+                q.exp;
+
+            body.appendChild(why);
+
+            exp.appendChild(body);
+
+            card.appendChild(exp);
+
+
+            /* --------------------------------------------------------
+               NEXT BUTTON
+               -------------------------------------------------------- */
+
+            const nw =
+                el(
+                    "div",
+                    "next-wrap"
+                );
+
+            const isLast =
+                s.idx ===
+                s.questions.length - 1;
+
+            const nb =
+                el(
+                    "button",
+                    "primary next-btn",
+                    isLast
+                        ? "Показать результаты →"
+                        : "Следующий вопрос →"
+                );
+
+            nb.addEventListener(
+                "click",
+                () => {
+
+                    nw.remove();
+
+                    s.idx++;
+
+                    updateBar();
+
+                    if (
+                        s.idx >=
+                        s.questions.length
+                    ) {
+                        showResults();
+                    } else {
+                        addQuestionCard();
+                    }
+                }
+            );
+
+            nw.appendChild(nb);
+
+            card.appendChild(nw);
+
+
+            updateBar();
+
+
+            setTimeout(
+                () => {
+                    nb.scrollIntoView({
+                        behavior:"smooth",
+                        block:"center"
+                    });
+                },
+                120
+            );
+        }
+    }
+
+
+    /* ============================================================
+       EXIT
+       ============================================================ */
+
+    $("quitBtn").addEventListener(
+        "click",
+        () => {
+
+            if (
+                session &&
+                session.idx > 0 &&
+                !confirm(
+                    "Выйти? Прогресс не сохранится."
+                )
+            ) {
+                return;
+            }
+
+            show("menu");
+        }
+    );
+
+
+    /* ============================================================
+       RESULTS
+       ============================================================ */
+
+    function showResults() {
+
+        const s =
+            session;
+
+        const total =
+            s.questions.length;
+
+        const pct =
+            Math.round(
+                s.ok /
+                total *
+                100
+            );
+
+        let emo;
+        let title;
+        let grade;
+
+        if (pct === 100) {
+
+            emo = "🏆";
+            title = "Идеально!";
+            grade =
+                "Все ответы верны. Так держать!";
+
+        } else if (pct >= 85) {
+
+            emo = "🎉";
+            title = "Отлично!";
+            grade =
+                "Тема освоена очень хорошо.";
+
+        } else if (pct >= 70) {
+
+            emo = "👍";
+            title = "Хорошо";
+            grade =
+                "Крепкий результат, но есть что подтянуть.";
+
+        } else if (pct >= 50) {
+
+            emo = "📚";
+            title = "Неплохо";
+            grade =
+                "Стоит повторить теорию и пройти ещё раз.";
+
+        } else {
+
+            emo = "💪";
+            title = "Есть над чем поработать";
+            grade =
+                "Загляни в theory.md и попробуй снова.";
+        }
+
+
+        $("resEmo").textContent =
+            emo;
+
+        $("resTitle").textContent =
+            title;
+
+        $("resGrade").textContent =
+            grade;
+
+        $("sOk").textContent =
+            s.ok;
+
+        $("sBad").textContent =
+            s.bad;
+
+        $("sPct").textContent =
+            pct + "%";
+
+        $("reviewBtn").classList.toggle(
+            "hidden",
+            s.bad === 0
+        );
+
+        show("results");
+    }
+
+
+    $("retryBtn").addEventListener(
+        "click",
+        () => {
+
+            startQuiz(
+                session.title,
+                shuffle(
+                    session.questions.slice()
+                ),
+                session.showTopic
+            );
+        }
+    );
+
+
+    $("reviewBtn").addEventListener(
+        "click",
+        () => {
+
+            screens.results.classList.add(
+                "hidden"
+            );
+
+            screens.quiz.classList.remove(
+                "hidden"
+            );
+
+            const first =
+                document.querySelector(
+                    ".card .exp.no"
+                );
+
+            if (first) {
+
+                first.scrollIntoView({
+                    behavior:"smooth",
+                    block:"center"
+                });
+
+            } else {
+
+                window.scrollTo({
+                    top:0,
+                    behavior:"smooth"
+                });
+            }
+        }
+    );
+
+
+    $("menuBtn").addEventListener(
+        "click",
+        () => show("menu")
+    );
+
+
+    /* ============================================================
+       INIT
+       ============================================================ */
+
+    renderMenu();
+
+</script>
+
+</body>
+</html>
