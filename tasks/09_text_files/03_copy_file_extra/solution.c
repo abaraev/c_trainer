@@ -45,14 +45,14 @@ int main(void) {
         return 0;
     }
 
-    FILE *source_file = fopen(source_path, "r");
+    FILE* source_file = fopen(source_path, "r");
 
     if (source_file == NULL) {
         printf("n/a");
         return 0;
     }
 
-    FILE *destination_file = fopen(destination_path, "w");
+    FILE* destination_file = fopen(destination_path, "w");
 
     if (destination_file == NULL) {
         fclose(source_file);

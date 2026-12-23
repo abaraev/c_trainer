@@ -11,7 +11,7 @@ int main(void) {
         return 0;
     }
 
-    FILE *file = fopen(path, "r");
+    FILE* file = fopen(path, "r");
 
     if (file == NULL) {
         printf("n/a");
