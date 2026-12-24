@@ -1,11 +1,13 @@
 #include <stdio.h>
 
-int main(void)
-{
-    INT a, b;
-    a = b = 1;
+int main(void) {
+    int a, b;
 
-    scanf("%d %d", &a, &b);
+    if (scanf("%d%d", &a, &b) != 2) {
+        printf("n/a");
+        return 0;
+    };
+
     printf("%d", a * b);
 
     return 0;
