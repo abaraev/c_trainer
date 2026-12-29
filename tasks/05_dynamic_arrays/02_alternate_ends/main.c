@@ -15,10 +15,11 @@ int main(void) {
 
         if (digit == -1) break;
 
-        int* tmp = realloc(numbers, (n + 1) * sizeof(int));
+        int* tmp = realloc(numbers, (n + 1) * sizeof(*numbers));
 
         if (tmp == NULL) {
-            free(tmp);
+            printf("n/a");
+            free(numbers);
             return 0;
         };
 
@@ -27,29 +28,27 @@ int main(void) {
         n++;
     };
 
-    if (n < 1) {
+    if (n == 0) {
         printf("n/a");
         return 0;
     };
 
-    if (n == 1) {
-        printf("%d", numbers[0]);
-        free(numbers);
-        return 0;
-    };
-
-    for (int i = 0, j = n - 1; i <= j; i++, j--) {
-        if (i == j) {
-            printf("%d", numbers[i]);
-
-            break;
-        };
-
-        printf("%d %d", numbers[i], numbers[j]);
-
-        if (i + 1 <= j - 1) {
+    int left = 0;
+    int right = n - 1;
+    int firstDigit = 1;
+    while (left <= right) {
+        if (!firstDigit) {
             printf(" ");
         };
+
+        printf("%d", numbers[left]);
+        if (left != right) {
+            printf(" %d", numbers[right]);
+        };
+
+        left++;
+        right--;
+        firstDigit = 0;
     };
 
     free(numbers);
